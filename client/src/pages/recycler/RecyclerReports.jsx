@@ -82,18 +82,19 @@ export default function RecyclerReports() {
       >
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={DEFAULT_THROUGHPUT_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#EFECE1" vertical={false} />
-            <XAxis dataKey="month" stroke="#7C8B82" fontSize={11} tickLine={false} />
-            <YAxis stroke="#7C8B82" fontSize={11} tickLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E7E0D4" vertical={false} />
+            <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
+            <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#FFFFFF',
-                borderRadius: '12px',
-                border: '1px solid #EFECE1',
+                borderRadius: '16px',
+                border: '1px solid #E7E0D4',
                 fontSize: '12px',
+                boxShadow: '0 4px 16px rgba(13, 43, 82, 0.08)',
               }}
             />
-            <Bar dataKey="recycled" fill="#1C3A27" radius={[6, 6, 0, 0]} name="Recycled Output" />
+            <Bar dataKey="recycled" fill="#084098" radius={[8, 8, 0, 0]} name="Recycled Output" />
           </BarChart>
         </ResponsiveContainer>
       </ChartCard>

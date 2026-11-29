@@ -6,11 +6,11 @@ import StatCard from '../../components/common/StatCard';
 import LoadingSkeleton from '../../components/common/LoadingSkeleton';
 
 const DEFAULT_CATEGORY_DISTRIBUTION = [
-  { name: 'Laptop/PC', value: 38, color: '#1C3A27' },
-  { name: 'Mobile Phone', value: 27, color: '#D97746' },
-  { name: 'TV/Monitor', value: 16, color: '#556B2F' },
-  { name: 'Battery', value: 11, color: '#C87D2A' },
-  { name: 'Charger/Cable', value: 8, color: '#7C8B82' },
+  { name: 'Laptop/PC', value: 38, color: '#084098' },
+  { name: 'Mobile Phone', value: 27, color: '#FBA81C' },
+  { name: 'TV/Monitor', value: 16, color: '#0D2B52' },
+  { name: 'Battery', value: 11, color: '#10B981' },
+  { name: 'Charger/Cable', value: 8, color: '#64748B' },
 ];
 
 const DEFAULT_MONTHLY_COLLECTION_DATA = [
@@ -143,20 +143,21 @@ export default function AdminReports() {
           >
             <ResponsiveContainer width="100%" height={290}>
               <BarChart data={monthlyStats} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EFECE1" vertical={false} />
-                <XAxis dataKey="month" stroke="#7C8B82" fontSize={11} tickLine={false} />
-                <YAxis stroke="#7C8B82" fontSize={11} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E7E0D4" vertical={false} />
+                <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
+                <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
-                    borderRadius: '12px',
-                    border: '1px solid #EFECE1',
+                    borderRadius: '16px',
+                    border: '1px solid #E7E0D4',
                     fontSize: '12px',
+                    boxShadow: '0 4px 16px rgba(13, 43, 82, 0.08)',
                   }}
                 />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
-                <Bar dataKey="collected" fill="#1C3A27" radius={[6, 6, 0, 0]} name="Intake Collected (Tonnes)" />
-                <Bar dataKey="recycled" fill="#D97746" radius={[6, 6, 0, 0]} name="Recycled Output (Tonnes)" />
+                <Bar dataKey="collected" fill="#084098" radius={[8, 8, 0, 0]} name="Intake Collected (Tonnes)" />
+                <Bar dataKey="recycled" fill="#FBA81C" radius={[8, 8, 0, 0]} name="Recycled Output (Tonnes)" />
               </BarChart>
             </ResponsiveContainer>
           </ChartCard>
@@ -187,9 +188,10 @@ export default function AdminReports() {
                   formatter={(val) => `${val}%`}
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
-                    borderRadius: '12px',
-                    border: '1px solid #EFECE1',
+                    borderRadius: '16px',
+                    border: '1px solid #E7E0D4',
                     fontSize: '12px',
+                    boxShadow: '0 4px 16px rgba(13, 43, 82, 0.08)',
                   }}
                 />
                 <Legend

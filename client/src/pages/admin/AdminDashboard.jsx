@@ -9,11 +9,11 @@ import LoadingSkeleton from '../../components/common/LoadingSkeleton';
 import EmptyState from '../../components/common/EmptyState';
 
 const DEFAULT_CATEGORY_DISTRIBUTION = [
-  { name: 'Laptop/PC', value: 38, color: '#1C3A27' },
-  { name: 'Mobile Phone', value: 27, color: '#D97746' },
-  { name: 'TV/Monitor', value: 16, color: '#556B2F' },
-  { name: 'Battery', value: 11, color: '#C87D2A' },
-  { name: 'Charger/Cable', value: 8, color: '#7C8B82' },
+  { name: 'Laptop/PC', value: 38, color: '#084098' },
+  { name: 'Mobile Phone', value: 27, color: '#FBA81C' },
+  { name: 'TV/Monitor', value: 16, color: '#0D2B52' },
+  { name: 'Battery', value: 11, color: '#10B981' },
+  { name: 'Charger/Cable', value: 8, color: '#64748B' },
 ];
 
 const DEFAULT_MONTHLY_STATS = [
@@ -181,26 +181,27 @@ export default function AdminDashboard() {
               <AreaChart data={monthlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorCollected" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#1C3A27" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#1C3A27" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#084098" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#084098" stopOpacity={0.0} />
                   </linearGradient>
                   <linearGradient id="colorRecycled" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#D97746" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#D97746" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#FBA81C" stopOpacity={0.5} />
+                    <stop offset="95%" stopColor="#FBA81C" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="month" stroke="#7C8B82" fontSize={11} tickLine={false} />
-                <YAxis stroke="#7C8B82" fontSize={11} tickLine={false} />
+                <XAxis dataKey="month" stroke="#64748B" fontSize={11} tickLine={false} />
+                <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
-                    borderRadius: '12px',
-                    border: '1px solid #EFECE1',
+                    borderRadius: '16px',
+                    border: '1px solid #E7E0D4',
                     fontSize: '12px',
+                    boxShadow: '0 4px 16px rgba(13, 43, 82, 0.08)',
                   }}
                 />
-                <Area type="monotone" dataKey="collected" stroke="#1C3A27" strokeWidth={2} fillOpacity={1} fill="url(#colorCollected)" name="Collected (Tonnes)" />
-                <Area type="monotone" dataKey="recycled" stroke="#D97746" strokeWidth={2} fillOpacity={1} fill="url(#colorRecycled)" name="Recycled (Tonnes)" />
+                <Area type="monotone" dataKey="collected" stroke="#084098" strokeWidth={2.5} fillOpacity={1} fill="url(#colorCollected)" name="Collected (Tonnes)" />
+                <Area type="monotone" dataKey="recycled" stroke="#FBA81C" strokeWidth={2.5} fillOpacity={1} fill="url(#colorRecycled)" name="Recycled (Tonnes)" />
               </AreaChart>
             </ResponsiveContainer>
           </ChartCard>
@@ -231,9 +232,10 @@ export default function AdminDashboard() {
                   formatter={(val) => `${val}%`}
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
-                    borderRadius: '12px',
-                    border: '1px solid #EFECE1',
+                    borderRadius: '16px',
+                    border: '1px solid #E7E0D4',
                     fontSize: '12px',
+                    boxShadow: '0 4px 16px rgba(13, 43, 82, 0.08)',
                   }}
                 />
                 <Legend

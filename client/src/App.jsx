@@ -66,8 +66,8 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FBFBF9]">
-        <div className="w-10 h-10 border-3 border-forest-900 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-cream-100">
+        <div className="w-10 h-10 border-3 border-brand-blue border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -105,12 +105,12 @@ function AppRoutes() {
           duration: 3500,
           style: {
             background: '#FFFFFF',
-            color: '#1C2621',
-            borderRadius: '16px',
-            border: '1px solid #E5E0D3',
+            color: '#0D2B52',
+            borderRadius: '20px',
+            border: '1px solid #E7E0D4',
             fontSize: '13px',
-            fontWeight: 500,
-            boxShadow: '0 8px 30px rgba(28, 58, 39, 0.08)',
+            fontWeight: 600,
+            boxShadow: '0 8px 30px rgba(13, 43, 82, 0.08)',
           },
         }}
       />

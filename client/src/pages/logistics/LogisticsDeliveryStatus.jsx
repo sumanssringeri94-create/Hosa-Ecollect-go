@@ -123,8 +123,8 @@ export default function LogisticsDeliveryStatus() {
             </div>
 
             {/* Stylized Vector Map Graphic */}
-            <div className="h-72 rounded-3xl bg-[#ECE7DC] border border-sand-300 relative overflow-hidden flex flex-col justify-between p-6">
-              <div className="absolute inset-0 bg-[radial-gradient(#B5AB94_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-60" />
+            <div className="h-72 rounded-[28px] bg-cream-200 border border-cream-400 relative overflow-hidden flex flex-col justify-between p-6">
+              <div className="absolute inset-0 bg-[radial-gradient(#D5CBB9_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-70" />
 
               {/* Waypoint 1 (Customer address) */}
               <div className="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-sand-200 shadow-md max-w-xs">
