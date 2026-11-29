@@ -97,6 +97,24 @@ export const authService = {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok || !data.success) {
+      if (isDemoMode && (response.status === 405 || response.status === 404)) {
+        // Fallback for static environments (e.g. Vercel static hosting)
+        const fullUser = {
+          id: `user-${Date.now()}`,
+          name: email.split('@')[0],
+          email: email,
+          role: 'user',
+          city: 'Bengaluru',
+          status: 'Active',
+          joinedDate: new Date().toISOString().split('T')[0],
+        };
+        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(fullUser));
+        localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${fullUser.id}`);
+        return { user: fullUser, token: `mock-demo-token-${fullUser.id}` };
+      }
+      if (response.status === 405) {
+        throw new Error('API server unavailable (405 Method Not Allowed). Set VITE_API_URL to your deployed backend URL in Vercel.');
+      }
       throw new Error(data.message || 'Invalid email or password.');
     }
 
@@ -146,6 +164,27 @@ export const authService = {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.success) {
+      if (isDemoMode && (response.status === 405 || response.status === 404)) {
+        // Fallback for static hosts (like Vercel static hosting)
+        const newUser = {
+          id: `user-${Date.now()}`,
+          name: userData.name,
+          email: userData.email,
+          role: userData.role || 'user',
+          phone: userData.phone || '',
+          city: userData.city || 'Bengaluru',
+          companyName: userData.companyName || '',
+          vehicleType: userData.vehicleType || '',
+          status: 'Active',
+          joinedDate: new Date().toISOString().split('T')[0],
+        };
+        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(newUser));
+        localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${newUser.id}`);
+        return { user: newUser, token: `mock-demo-token-${newUser.id}` };
+      }
+      if (response.status === 405) {
+        throw new Error('API server unavailable (405 Method Not Allowed). Set VITE_API_URL to your deployed backend URL in Vercel.');
+      }
       throw new Error(data.message || 'Registration failed. Please check your details.');
     }
 
