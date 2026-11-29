@@ -19,34 +19,7 @@ connectDB();
 
 const app = express();
 
-// --- Security Headers (Helmet) ---
-app.use(helmet());
-
-// --- Rate Limiting ---
-// Global looser limit: 100 requests per 15 minutes per IP (2000 in local development)
-const globalLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: process.env.NODE_ENV === 'development' ? 2000 : 100,
-  standardHeaders: true,
-  legacyHeaders: false,
-  skip: () => process.env.NODE_ENV === 'test',
-  message: { success: false, message: 'Too many requests from this IP, please try again after 15 minutes.' },
-});
-app.use('/api', globalLimiter);
-
-// Strict auth limit: 10 requests per 15 minutes per IP on login and register
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  skip: () => process.env.NODE_ENV === 'test',
-  message: { success: false, message: 'Too many authentication attempts, please try again after 15 minutes.' },
-});
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
-app.use('/api/auth/forgot-password', authLimiter);
-app.use('/api/auth/reset-password', authLimiter);
+app.set('trust proxy', 1);
 
 // --- CORS ---
 const configuredClientUrls = (process.env.CLIENT_URL || '')
@@ -89,6 +62,35 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
+
+// --- Security Headers (Helmet) ---
+app.use(helmet());
+
+// --- Rate Limiting ---
+// Global looser limit: 100 requests per 15 minutes per IP (2000 in local development)
+const globalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: process.env.NODE_ENV === 'development' ? 2000 : 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test',
+  message: { success: false, message: 'Too many requests from this IP, please try again after 15 minutes.' },
+});
+app.use('/api', globalLimiter);
+
+// Strict auth limit: 10 requests per 15 minutes per IP on login and register
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test',
+  message: { success: false, message: 'Too many authentication attempts, please try again after 15 minutes.' },
+});
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/register', authLimiter);
+app.use('/api/auth/forgot-password', authLimiter);
+app.use('/api/auth/reset-password', authLimiter);
 
 // --- Middleware ---
 // Reduced body parser limit to 1mb
