@@ -21,6 +21,16 @@ const protect = async (req, res, next) => {
       });
     }
 
+    // Support local demo tokens in development/test environments
+    if (process.env.NODE_ENV !== 'production' && token.startsWith('mock-demo-token-')) {
+      const cleanRole = token.replace('mock-demo-token-', '').replace('user-', '');
+      const demoUser = await User.findOne({ role: cleanRole });
+      if (demoUser) {
+        req.user = demoUser;
+        return next();
+      }
+    }
+
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 

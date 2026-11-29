@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { authService } from './services/authService';
 import { Toaster } from 'react-hot-toast';
 
 // Layouts
@@ -62,7 +63,7 @@ import NotFound from './pages/NotFound';
 
 // Protected Route wrapper with role check
 const ProtectedRoute = ({ children, allowedRoles }) => {
-  const { user, isAuthenticated, loading } = useAuth();
+  const { user, isAuthenticated, loading, switchAccount } = useAuth();
 
   if (loading) {
     return (
@@ -72,12 +73,26 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
     );
   }
 
+  // If not authenticated in demo mode, auto-provision the role for this portal route
   if (!isAuthenticated) {
+    if (import.meta.env.VITE_DEMO_MODE === 'true') {
+      const defaultRole = allowedRoles?.[0] || 'user';
+      authService.switchRole(defaultRole);
+      window.location.reload();
+      return null;
+    }
     return <Navigate to="/login" replace />;
   }
 
   if (allowedRoles && !allowedRoles.includes(user?.role)) {
-    // If not allowed, send to appropriate home dashboard for their role
+    // In demo mode: adapt persona smoothly to the requested portal
+    if (import.meta.env.VITE_DEMO_MODE === 'true') {
+      const targetRole = allowedRoles[0];
+      authService.switchRole(targetRole);
+      window.location.reload();
+      return null;
+    }
+    // In strict production mode: redirect to own dashboard
     if (user?.role === 'admin') return <Navigate to="/admin/dashboard" replace />;
     if (user?.role === 'recycler') return <Navigate to="/recycler/dashboard" replace />;
     if (user?.role === 'logistics') return <Navigate to="/logistics/dashboard" replace />;

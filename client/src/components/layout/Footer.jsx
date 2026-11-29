@@ -80,35 +80,35 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* For Partners */}
+          {/* Ecosystem Portals */}
           <div className="space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-[0.16em] text-amber-500">
-              Ecosystem Roles
+              Ecosystem Portals
             </h4>
             <ul className="space-y-2 text-sm text-cream-200/80 font-medium">
               <li>
-                <Link to="/register" className="hover:text-white transition-colors">
-                  Citizen Registration
-                </Link>
-              </li>
-              <li>
-                <Link to="/register" className="hover:text-white transition-colors">
-                  Authorized Recycler Facility
-                </Link>
-              </li>
-              <li>
-                <Link to="/register" className="hover:text-white transition-colors">
-                  Green Fleet Partner
-                </Link>
-              </li>
-              <li>
-                <Link to="/schedule" className="hover:text-white transition-colors">
-                  Schedule Pickup
+                <Link to="/user/dashboard" className="hover:text-white transition-colors">
+                  Citizen Portal
                 </Link>
               </li>
               <li>
                 <Link to="/admin/dashboard" className="hover:text-white transition-colors">
-                  Central Control Tower
+                  Admin Control Tower
+                </Link>
+              </li>
+              <li>
+                <Link to="/recycler/dashboard" className="hover:text-white transition-colors">
+                  Recycling Facility
+                </Link>
+              </li>
+              <li>
+                <Link to="/logistics/dashboard" className="hover:text-white transition-colors">
+                  Logistics EV Fleet
+                </Link>
+              </li>
+              <li>
+                <Link to="/user/schedule" className="hover:text-white transition-colors">
+                  Schedule Doorstep Pickup
                 </Link>
               </li>
             </ul>

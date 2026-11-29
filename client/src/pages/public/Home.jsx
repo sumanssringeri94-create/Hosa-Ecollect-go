@@ -19,6 +19,7 @@ import {
   Check,
   Building2,
   Play,
+  User,
 } from 'lucide-react';
 import { INITIAL_CATEGORIES } from '../../data/mockData';
 import { useAuth } from '../../context/AuthContext';
@@ -232,6 +233,106 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 2.5 ECOSYSTEM PORTAL GATEWAY (ALL 4 PORTALS) ─────────── */}
+      <section className="bg-cream-100 py-14 border-b border-cream-400">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <span className="shichida-eyebrow justify-center">
+              Multi-Tenant Governance
+            </span>
+            <h2 className="shichida-h2">
+              Explore All 4 Circular Portals
+            </h2>
+            <p className="text-brand-slate text-sm">
+              Click any ecosystem portal below to test live operations, custody handoffs, and recycling assay records.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                title: 'Citizen Portal',
+                roleName: 'Priya Sharma (Resident)',
+                desc: 'Schedule doorstep collections, track live EV van coordinates, download green certificates.',
+                path: '/user/dashboard',
+                icon: User,
+                badgeBg: 'bg-pastel-blue text-brand-blue border-pastel-blueBorder',
+                ctaBg: 'bg-brand-blue text-white hover:bg-blue-900',
+              },
+              {
+                title: 'Admin Tower',
+                roleName: 'Platform Administrator',
+                desc: 'Approve manifests, assign recycling facilities, oversee citywide compliance metrics.',
+                path: '/admin/dashboard',
+                icon: ShieldCheck,
+                badgeBg: 'bg-pastel-amber text-amber-900 border-pastel-amberBorder',
+                ctaBg: 'bg-brand-navy text-white hover:bg-slate-900',
+              },
+              {
+                title: 'Recycling Facility',
+                roleName: 'GreenTech Solutions Lab',
+                desc: 'Log incoming batch scale weight, hydrometallurgical extraction, recovered pure ingots.',
+                path: '/recycler/dashboard',
+                icon: Factory,
+                badgeBg: 'bg-pastel-sage text-emerald-900 border-pastel-sageBorder',
+                ctaBg: 'bg-emerald-800 text-white hover:bg-emerald-900',
+              },
+              {
+                title: 'Logistics Fleet',
+                roleName: 'SwiftExpress Logistics',
+                desc: 'Receive doorstep route dispatches, verify chain-of-custody, deliver to registered labs.',
+                path: '/logistics/dashboard',
+                icon: Truck,
+                badgeBg: 'bg-pastel-lavender text-purple-900 border-pastel-lavenderBorder',
+                ctaBg: 'bg-purple-900 text-white hover:bg-purple-950',
+              },
+            ].map((p, idx) => {
+              const Icon = p.icon;
+              return (
+                <div
+                  key={idx}
+                  className="card p-6 bg-white border border-cream-400 rounded-[28px] shadow-card flex flex-col justify-between hover:shadow-xl transition-all duration-200"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="w-11 h-11 rounded-2xl bg-cream-200 text-brand-navy flex items-center justify-center font-bold">
+                        <Icon size={22} />
+                      </div>
+                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${p.badgeBg}`}>
+                        Live Portal
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base font-extrabold text-brand-navy font-sans">
+                        {p.title}
+                      </h3>
+                      <span className="text-xs font-semibold text-brand-muted block">
+                        {p.roleName}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-brand-slate leading-relaxed">
+                      {p.desc}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 mt-3 border-t border-cream-300">
+                    <Link
+                      to={p.path}
+                      className={`w-full py-2.5 px-4 rounded-full text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition-all ${p.ctaBg}`}
+                    >
+                      <span>Launch Portal</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

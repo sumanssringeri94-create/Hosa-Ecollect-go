@@ -23,10 +23,10 @@ const app = express();
 app.use(helmet());
 
 // --- Rate Limiting ---
-// Global looser limit: 100 requests per 15 minutes per IP
+// Global looser limit: 100 requests per 15 minutes per IP (2000 in local development)
 const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: process.env.NODE_ENV === 'development' ? 2000 : 100,
   standardHeaders: true,
   legacyHeaders: false,
   skip: () => process.env.NODE_ENV === 'test',
