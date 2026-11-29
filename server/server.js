@@ -51,6 +51,7 @@ app.use('/api/auth/reset-password', authLimiter);
 // --- CORS ---
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
   "https://hosa-ecollect-go.vercel.app",
   process.env.CLIENT_URL
 ].filter(Boolean);

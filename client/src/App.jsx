@@ -379,11 +379,26 @@ function AppRoutes() {
 
         {/* ─── LEGACY & FALLBACK REDIRECTS ─── */}
         <Route path="/dashboard" element={<DashboardRedirect />} />
+        <Route path="/user" element={<Navigate to="/user/dashboard" replace />} />
         <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="/recycler" element={<Navigate to="/recycler/dashboard" replace />} />
         <Route path="/logistics" element={<Navigate to="/logistics/dashboard" replace />} />
+        <Route path="/schedule" element={<Navigate to="/user/schedule" replace />} />
         <Route path="/pickups" element={<Navigate to="/user/pickups" replace />} />
         <Route path="/waste" element={<Navigate to="/user/schedule" replace />} />
+        <Route path="/track" element={<Navigate to="/user/track" replace />} />
+        <Route path="/guide" element={<Navigate to="/user/guide" replace />} />
+        <Route path="/profile" element={<Navigate to="/user/profile" replace />} />
+        <Route path="/notifications" element={<Navigate to="/user/notifications" replace />} />
+        <Route path="/history" element={<Navigate to="/logistics/history" replace />} />
+        <Route path="/delivery" element={<Navigate to="/logistics/delivery" replace />} />
+        <Route path="/assignments" element={<Navigate to="/admin/assignments" replace />} />
+        <Route path="/categories" element={<Navigate to="/admin/categories" replace />} />
+        <Route path="/reports" element={<Navigate to="/admin/reports" replace />} />
+        <Route path="/operations" element={<Navigate to="/recycler/operations" replace />} />
+        <Route path="/inventory" element={<Navigate to="/recycler/inventory" replace />} />
+        <Route path="/users" element={<Navigate to="/admin/users" replace />} />
+        <Route path="/settings" element={<Navigate to="/admin/settings" replace />} />
         <Route path="/map" element={<Navigate to="/contact" replace />} />
 
         {/* ─── 404 CATCH-ALL ─── */}

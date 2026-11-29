@@ -15,8 +15,8 @@ import {
 import toast from 'react-hot-toast';
 
 export default function Login() {
-  const [email, setEmail] = useState('sarah.chen@gmail.com');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('priya@example.com');
+  const [password, setPassword] = useState('Demo@123');
   const [loading, setLoading] = useState(false);
   const { login, getDashboardPath, demoPresets } = useAuth();
   const navigate = useNavigate();

@@ -18,8 +18,8 @@ const ROLE_CARDS = [
   {
     role: 'user',
     title: 'Citizen / Enterprise User',
-    name: 'Sarah Chen',
-    email: 'sarah.chen@gmail.com',
+    name: 'Priya Sharma',
+    email: 'priya@example.com',
     icon: User,
     color: 'bg-pastel-blue text-brand-blue border-pastel-blueBorder',
     hover: 'hover:border-brand-blue',
@@ -29,8 +29,8 @@ const ROLE_CARDS = [
   {
     role: 'admin',
     title: 'Platform Administrator',
-    name: 'Elena Rostova',
-    email: 'admin@ecollect.go',
+    name: 'Admin User',
+    email: 'admin@ecollectgo.com',
     icon: Shield,
     color: 'bg-pastel-amber text-amber-900 border-pastel-amberBorder',
     hover: 'hover:border-amber-400',
@@ -40,8 +40,8 @@ const ROLE_CARDS = [
   {
     role: 'recycler',
     title: 'Certified Recycler Partner',
-    name: 'Marcus Vance (EcoCycle)',
-    email: 'operations@ecocycle.com',
+    name: 'GreenTech Solutions',
+    email: 'recycler@ecollectgo.com',
     icon: Factory,
     color: 'bg-pastel-sage text-emerald-900 border-pastel-sageBorder',
     hover: 'hover:border-emerald-400',
@@ -51,8 +51,8 @@ const ROLE_CARDS = [
   {
     role: 'logistics',
     title: 'Green Logistics Partner',
-    name: 'Ravi Kumar (GreenRoute EV)',
-    email: 'dispatch@greenroute.io',
+    name: 'SwiftExpress Logistics',
+    email: 'logistics@ecollectgo.com',
     icon: Truck,
     color: 'bg-pastel-lavender text-purple-900 border-pastel-lavenderBorder',
     hover: 'hover:border-purple-400',
