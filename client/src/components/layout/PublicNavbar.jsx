@@ -12,6 +12,8 @@ import {
   Layers,
   Info,
   Phone,
+  UserPlus,
+  LogIn,
 } from 'lucide-react';
 import RoleSwitcherModal from './RoleSwitcherModal';
 
@@ -103,15 +105,23 @@ export default function PublicNavbar() {
                 <>
                   <Link
                     to="/login"
-                    className="text-sm font-bold text-brand-darkSlate hover:text-brand-blue px-3 py-2 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-darkSlate hover:text-brand-blue px-3 py-2 transition-colors"
                   >
-                    Login
+                    <LogIn size={15} className="text-amber-600" />
+                    <span>Sign In</span>
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-blue hover:bg-blue-100 text-brand-blue border border-pastel-blueBorder text-xs font-extrabold transition-all shadow-2xs"
+                  >
+                    <UserPlus size={14} />
+                    <span>Sign Up</span>
                   </Link>
                   <Link
                     to="/schedule"
-                    className="btn-primary text-sm py-2.5 px-6 shadow-btn-3d-sm"
+                    className="btn-primary text-sm py-2.5 px-5 shadow-btn-3d-sm"
                   >
-                    Schedule a Pickup <ArrowRight size={15} />
+                    Schedule Pickup <ArrowRight size={15} />
                   </Link>
                 </>
               )}
@@ -191,20 +201,29 @@ export default function PublicNavbar() {
                   Enter {user.role.toUpperCase()} Dashboard
                 </Link>
               ) : (
-                <div className="grid grid-cols-2 gap-2.5">
-                  <Link
-                    to="/login"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="btn-secondary text-center py-2.5 text-sm"
-                  >
-                    Login
-                  </Link>
+                <div className="flex flex-col gap-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Link
+                      to="/login"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="btn-secondary text-center py-2.5 text-xs font-bold justify-center"
+                    >
+                      <LogIn size={13} /> Sign In
+                    </Link>
+                    <Link
+                      to="/register"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-pastel-blue text-brand-blue border border-pastel-blueBorder text-xs font-extrabold"
+                    >
+                      <UserPlus size={13} /> Sign Up
+                    </Link>
+                  </div>
                   <Link
                     to="/schedule"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="btn-primary text-center py-2.5 text-sm"
+                    className="btn-primary text-center py-3 text-sm font-extrabold justify-center"
                   >
-                    Schedule Pickup
+                    Schedule Free Pickup <ArrowRight size={15} />
                   </Link>
                 </div>
               )}

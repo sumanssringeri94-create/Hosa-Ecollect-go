@@ -20,6 +20,8 @@ import {
   Building2,
   Play,
   User,
+  UserPlus,
+  LogIn,
 } from 'lucide-react';
 import { INITIAL_CATEGORIES } from '../../data/mockData';
 import { useAuth } from '../../context/AuthContext';
@@ -128,6 +130,26 @@ export default function Home() {
                 >
                   <Play size={16} className="text-brand-blue fill-brand-blue/20" />
                   <span>See How It Works</span>
+                </Link>
+              </div>
+
+              {/* Direct Homepage Authentication Access Bar */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <span className="text-xs font-bold text-brand-slate">New user?</span>
+                <Link
+                  to="/register"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pastel-blue hover:bg-blue-100 text-brand-blue border border-pastel-blueBorder text-xs font-extrabold transition-all shadow-2xs"
+                >
+                  <UserPlus size={13} />
+                  <span>Create Account / Sign Up</span>
+                </Link>
+                <span className="text-xs text-brand-muted">•</span>
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-cream-200 text-brand-navy text-xs font-bold transition-all"
+                >
+                  <LogIn size={13} className="text-amber-600" />
+                  <span>Returning User Sign In</span>
                 </Link>
               </div>
 
@@ -333,6 +355,35 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Quick New User Sign Up / Login Banner */}
+          <div className="mt-8 p-6 sm:p-7 rounded-[28px] bg-white border border-cream-400 shadow-card flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div className="space-y-1 text-center sm:text-left">
+              <div className="flex items-center justify-center sm:justify-start gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <h4 className="text-base font-extrabold text-brand-navy font-sans">
+                  New to eCollect-Go? Register your profile today.
+                </h4>
+              </div>
+              <p className="text-xs text-brand-slate max-w-xl">
+                Create a verified citizen account to schedule doorstep pickups, or onboard as an authorized recycling lab or logistics courier fleet.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+              <Link
+                to="/register"
+                className="btn-primary text-xs py-3 px-6 shadow-btn-3d"
+              >
+                <UserPlus size={15} /> Create Free Account
+              </Link>
+              <Link
+                to="/login"
+                className="btn-secondary text-xs py-3 px-5"
+              >
+                <LogIn size={15} /> Existing User Login
+              </Link>
+            </div>
           </div>
         </div>
       </section>
