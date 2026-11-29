@@ -12,14 +12,14 @@ export default function SearchBar({
     <div className={`relative flex items-center ${className}`}>
       <Search
         size={17}
-        className="absolute left-3.5 text-earth-400 pointer-events-none"
+        className="absolute left-3.5 text-brand-muted pointer-events-none"
       />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-white border border-sand-300 text-earth-900 placeholder:text-earth-400 rounded-xl pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600/20 focus:border-forest-700 transition-all duration-150"
+        className="w-full bg-cream-100 border border-cream-400 text-brand-navy placeholder:text-brand-muted rounded-[14px] pl-10 pr-9 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all duration-150"
       />
       {value && (
         <button
@@ -28,7 +28,8 @@ export default function SearchBar({
             if (onClear) onClear();
             else onChange('');
           }}
-          className="absolute right-3 p-0.5 text-earth-400 hover:text-earth-700 rounded-full hover:bg-sand-100 transition-colors"
+          className="absolute right-3 p-1 text-brand-muted hover:text-brand-navy rounded-full hover:bg-cream-200 transition-colors"
+          aria-label="Clear search"
         >
           <X size={15} />
         </button>

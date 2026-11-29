@@ -25,14 +25,14 @@ export default function FormInput({
       {label && (
         <label htmlFor={inputId} className="label flex items-center justify-between">
           <span>
-            {label} {required && <span className="text-terracotta-600 font-bold">*</span>}
+            {label} {required && <span className="text-amber-600 font-bold">*</span>}
           </span>
         </label>
       )}
 
       <div className="relative flex items-center">
         {Icon && (
-          <div className="absolute left-3.5 text-earth-400 pointer-events-none">
+          <div className="absolute left-3.5 text-brand-muted pointer-events-none">
             <Icon size={17} />
           </div>
         )}
@@ -49,16 +49,16 @@ export default function FormInput({
           className={`input ${Icon ? 'pl-10' : 'px-4'} ${
             error
               ? 'border-red-400 focus:ring-red-400/20 focus:border-red-500'
-              : 'border-sand-300 focus:border-forest-700'
-          } ${disabled ? 'bg-sand-100/70 text-earth-500 cursor-not-allowed' : ''}`}
+              : 'border-cream-400 focus:border-brand-blue'
+          } ${disabled ? 'bg-cream-100 text-brand-muted cursor-not-allowed' : ''}`}
           {...props}
         />
       </div>
 
       {error ? (
-        <p className="text-xs text-red-600 font-medium mt-1">{error}</p>
+        <p className="text-xs text-red-600 font-bold mt-1">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-earth-500 mt-1 leading-normal">{helperText}</p>
+        <p className="text-xs text-brand-muted mt-1 leading-normal">{helperText}</p>
       ) : null}
     </div>
   );

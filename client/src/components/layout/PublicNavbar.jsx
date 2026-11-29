@@ -8,16 +8,19 @@ import {
   ArrowRight,
   Sparkles,
   ShieldCheck,
-  UserCheck,
+  Calendar,
+  Layers,
+  Info,
+  Phone,
 } from 'lucide-react';
 import RoleSwitcherModal from './RoleSwitcherModal';
 
 const NAV_LINKS = [
-  { name: 'Home', path: '/' },
-  { name: 'How It Works', path: '/how-it-works' },
-  { name: 'About', path: '/about' },
-  { name: 'E-Waste Guide', path: '/e-waste-guide' },
-  { name: 'Contact', path: '/contact' },
+  { name: 'Home', path: '/', id: '01' },
+  { name: 'How It Works', path: '/how-it-works', id: '02' },
+  { name: 'About', path: '/about', id: '03' },
+  { name: 'E-Waste Guide', path: '/e-waste-guide', id: '04' },
+  { name: 'Contact', path: '/contact', id: '05' },
 ];
 
 export default function PublicNavbar() {
@@ -28,58 +31,61 @@ export default function PublicNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FBFBF9]/90 backdrop-blur-md border-b border-sand-200/80 transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-400 transition-all">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-[76px] md:h-[88px]">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-2xl bg-forest-900 text-sand-50 flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform duration-200">
-                <Recycle size={22} className="text-terracotta-400" />
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="w-11 h-11 rounded-2xl bg-brand-blue text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
+                <Recycle size={24} className="text-amber-500" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-tight text-forest-950 font-sans">
-                  eCollect<span className="text-terracotta-600 font-extrabold">-Go</span>
+                <span className="text-xl md:text-2xl font-extrabold tracking-tight text-brand-blue font-sans">
+                  eCollect<span className="text-amber-500 font-extrabold">-Go</span>
                 </span>
-                <span className="text-[10px] uppercase tracking-widest text-earth-500 font-medium -mt-1">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-brand-muted font-bold -mt-0.5">
                   Circular Recycling
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1 bg-sand-100/70 p-1.5 rounded-2xl border border-sand-200/80">
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
               {NAV_LINKS.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150 ${
+                    className={`relative px-3.5 py-2 text-[14px] xl:text-[15px] font-bold transition-all duration-150 ${
                       isActive
-                        ? 'bg-white text-forest-900 shadow-xs font-semibold'
-                        : 'text-earth-700 hover:text-earth-950 hover:bg-white/60'
+                        ? 'text-brand-blue font-extrabold'
+                        : 'text-brand-darkSlate hover:text-brand-blue'
                     }`}
                   >
                     {link.name}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] rounded-full bg-amber-500" />
+                    )}
                   </Link>
                 );
               })}
             </nav>
 
             {/* Desktop Right CTAs */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-3">
               {/* Demo Role Switcher Pill (only in demo mode) */}
               {import.meta.env.VITE_DEMO_MODE === 'true' && (
                 <button
                   type="button"
                   onClick={() => setRoleModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-900 border border-forest-200/80 text-xs font-semibold transition-all duration-150 shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pastel-blue hover:bg-blue-100 text-brand-blue border border-pastel-blueBorder text-xs font-bold transition-all duration-150 shadow-2xs"
                   title="Switch between User, Admin, Recycler and Logistics Demo Accounts"
                 >
-                  <Sparkles size={13} className="text-terracotta-600 animate-spin-slow" />
-                  <span>Demo Portals</span>
+                  <Sparkles size={13} className="text-amber-600 animate-spin-slow" />
+                  <span>Demo Switcher</span>
                   {user && (
-                    <span className="ml-1 px-1.5 py-0.2 bg-white rounded-md text-[10px] text-earth-700 font-bold border border-forest-200">
+                    <span className="ml-1 px-1.5 py-0.2 bg-white rounded-md text-[10px] text-brand-blue font-extrabold border border-pastel-blueBorder">
                       {user.role}
                     </span>
                   )}
@@ -89,7 +95,7 @@ export default function PublicNavbar() {
               {isAuthenticated ? (
                 <Link
                   to={getDashboardPath()}
-                  className="btn-primary text-sm py-2.5 px-5"
+                  className="btn-primary text-sm py-2.5 px-6 shadow-btn-3d-sm"
                 >
                   Go to Dashboard <ArrowRight size={15} />
                 </Link>
@@ -97,36 +103,38 @@ export default function PublicNavbar() {
                 <>
                   <Link
                     to="/login"
-                    className="text-sm font-semibold text-earth-800 hover:text-forest-900 px-3 py-2 transition-colors"
+                    className="text-sm font-bold text-brand-darkSlate hover:text-brand-blue px-3 py-2 transition-colors"
                   >
                     Login
                   </Link>
                   <Link
-                    to="/register"
-                    className="btn-primary text-sm py-2.5 px-5"
+                    to="/schedule"
+                    className="btn-primary text-sm py-2.5 px-6 shadow-btn-3d-sm"
                   >
-                    Get Started <ArrowRight size={15} />
+                    Schedule a Pickup <ArrowRight size={15} />
                   </Link>
                 </>
               )}
             </div>
 
             {/* Mobile menu button */}
-            <div className="flex md:hidden items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setRoleModalOpen(true)}
-                className="px-2.5 py-1.5 rounded-xl bg-forest-50 text-forest-900 text-xs font-bold border border-forest-200"
-              >
-                Portals
-              </button>
+            <div className="flex lg:hidden items-center gap-2">
+              {import.meta.env.VITE_DEMO_MODE === 'true' && (
+                <button
+                  type="button"
+                  onClick={() => setRoleModalOpen(true)}
+                  className="px-2.5 py-1.5 rounded-full bg-pastel-blue text-brand-blue text-xs font-extrabold border border-pastel-blueBorder"
+                >
+                  Portals
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-xl text-earth-700 hover:text-earth-900 hover:bg-sand-100 transition-colors"
+                className="w-10 h-10 rounded-full bg-cream-100 hover:bg-cream-200 text-brand-blue flex items-center justify-center transition-colors border border-cream-400"
                 aria-label="Toggle menu"
               >
-                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
             </div>
           </div>
@@ -134,8 +142,17 @@ export default function PublicNavbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-sand-200 bg-[#FBFBF9] px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
-            <div className="flex flex-col space-y-1">
+          <div className="lg:hidden border-b border-cream-400 bg-white px-5 pt-4 pb-7 space-y-4 shadow-xl animate-in slide-in-from-top-2 duration-200">
+            <div className="flex items-center justify-between pb-2 border-b border-cream-300">
+              <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-amber-600">
+                Explore eCollect-Go
+              </span>
+              <span className="font-handwritten text-sm text-brand-muted">
+                Where shall we go?
+              </span>
+            </div>
+
+            <div className="flex flex-col space-y-1.5">
               {NAV_LINKS.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
@@ -143,42 +160,51 @@ export default function PublicNavbar() {
                     key={link.path}
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    className={`flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] font-bold transition-colors ${
                       isActive
-                        ? 'bg-forest-900 text-white font-semibold'
-                        : 'text-earth-700 hover:bg-sand-100'
+                        ? 'bg-brand-blue text-white shadow-sm'
+                        : 'text-brand-darkSlate hover:bg-cream-100'
                     }`}
                   >
-                    {link.name}
+                    <span>{link.name}</span>
+                    <span
+                      className={`text-xs px-2 py-0.5 rounded-full font-mono ${
+                        isActive
+                          ? 'bg-amber-500 text-brand-navy'
+                          : 'bg-cream-200 text-brand-slate'
+                      }`}
+                    >
+                      {link.id}
+                    </span>
                   </Link>
                 );
               })}
             </div>
 
-            <div className="pt-4 border-t border-sand-200 flex flex-col gap-2.5">
+            <div className="pt-3 border-t border-cream-300 flex flex-col gap-2.5">
               {isAuthenticated ? (
                 <Link
                   to={getDashboardPath()}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="btn-primary w-full text-center py-2.5"
+                  className="btn-primary w-full text-center py-3 text-sm"
                 >
                   Enter {user.role.toUpperCase()} Dashboard
                 </Link>
               ) : (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
                   <Link
                     to="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="btn-secondary text-center py-2 text-sm"
+                    className="btn-secondary text-center py-2.5 text-sm"
                   >
                     Login
                   </Link>
                   <Link
-                    to="/register"
+                    to="/schedule"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="btn-primary text-center py-2 text-sm"
+                    className="btn-primary text-center py-2.5 text-sm"
                   >
-                    Get Started
+                    Schedule Pickup
                   </Link>
                 </div>
               )}

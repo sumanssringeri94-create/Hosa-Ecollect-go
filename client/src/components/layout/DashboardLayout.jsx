@@ -38,7 +38,7 @@ export default function DashboardLayout({ children }) {
   const unreadCount = notifications.filter((n) => !(n.isRead || n.read)).length;
 
   return (
-    <div className="min-h-screen bg-[#FBFBF9] flex">
+    <div className="min-h-screen bg-cream-100 flex">
       {/* Sidebar */}
       <Sidebar
         isOpen={sidebarOpen}
@@ -49,25 +49,25 @@ export default function DashboardLayout({ children }) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 h-20 bg-[#FBFBF9]/90 backdrop-blur-md border-b border-sand-200/80 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-20 bg-white/95 backdrop-blur-md border-b border-cream-400 px-4 sm:px-8 flex items-center justify-between gap-4">
           {/* Left section: mobile hamburger & quick context */}
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 text-earth-700 hover:text-earth-900 hover:bg-sand-100 rounded-xl transition-colors"
+              className="lg:hidden p-2 text-brand-slate hover:text-brand-navy hover:bg-cream-100 rounded-xl transition-colors"
               aria-label="Open sidebar"
             >
               <Menu size={22} />
             </button>
 
-            <div className="hidden sm:flex items-center gap-2 text-xs text-earth-500">
-              <span className="font-semibold text-earth-800">
-                {user?.role?.toUpperCase()} PORTAL
+            <div className="hidden sm:flex items-center gap-2 text-xs text-brand-muted">
+              <span className="font-extrabold text-brand-blue uppercase tracking-wider">
+                {user?.role} Portal
               </span>
               <span>/</span>
-              <span className="text-earth-500 truncate max-w-[200px]">
-                {user?.organization || user?.city || 'Central Network'}
+              <span className="text-brand-slate font-medium truncate max-w-[200px]">
+                {user?.companyName || user?.city || 'Central Governance'}
               </span>
             </div>
           </div>
@@ -75,23 +75,25 @@ export default function DashboardLayout({ children }) {
           {/* Right section: switcher, notification, profile */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             {/* Quick Demo Switcher Pill */}
-            <button
-              type="button"
-              onClick={() => setRoleModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-900 border border-forest-200/80 text-xs font-semibold transition-all duration-150 shadow-2xs"
-            >
-              <Sparkles size={13} className="text-terracotta-600" />
-              <span className="hidden sm:inline">Switch Demo Role</span>
-              <span className="sm:hidden">Role</span>
-            </button>
+            {import.meta.env.VITE_DEMO_MODE === 'true' && (
+              <button
+                type="button"
+                onClick={() => setRoleModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pastel-blue hover:bg-blue-100 text-brand-blue border border-pastel-blueBorder text-xs font-bold transition-all duration-150 shadow-2xs"
+              >
+                <Sparkles size={13} className="text-amber-600 animate-spin-slow" />
+                <span className="hidden sm:inline">Switch Demo Role</span>
+                <span className="sm:hidden">Role</span>
+              </button>
+            )}
 
             {/* View Public Website Link */}
             <Link
               to="/"
-              className="hidden md:inline-flex items-center gap-1 text-xs text-earth-600 hover:text-forest-900 px-2.5 py-1.5 rounded-xl hover:bg-sand-100 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 text-xs text-brand-slate hover:text-brand-blue px-3 py-1.5 rounded-full hover:bg-cream-100 transition-colors font-bold"
               title="Visit public landing page"
             >
-              <span>Landing Page</span>
+              <span>Public Site</span>
               <ExternalLink size={13} />
             </Link>
 
@@ -100,83 +102,90 @@ export default function DashboardLayout({ children }) {
               <button
                 type="button"
                 onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
-                className="relative p-2 text-earth-600 hover:text-earth-900 hover:bg-sand-100 rounded-xl transition-colors"
-                aria-label="Notifications"
+                className="relative p-2.5 text-brand-slate hover:text-brand-blue hover:bg-cream-100 rounded-full transition-colors border border-transparent hover:border-cream-300"
+                aria-label="View notifications"
               >
                 <Bell size={19} />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-terracotta-600 ring-2 ring-[#FBFBF9]" />
+                  <span className="absolute top-1 right-1 w-4 h-4 bg-amber-500 text-brand-navy rounded-full text-[10px] font-extrabold flex items-center justify-center shadow-xs">
+                    {unreadCount}
+                  </span>
                 )}
               </button>
 
-              {/* Notification Popover */}
               {notifDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-sand-200 rounded-2xl shadow-elevated p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="flex items-center justify-between pb-3 border-b border-sand-200 mb-3">
-                    <span className="text-xs font-bold text-earth-900 uppercase tracking-wider">
-                      Recent Alerts ({notifications.length})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        try {
-                          await notificationsApi.markAllAsRead();
-                          setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true, read: true })));
-                        } catch (e) {}
-                        setNotifDropdownOpen(false);
-                      }}
-                      className="text-[11px] text-forest-700 hover:underline font-medium"
-                    >
-                      Mark all as read
-                    </button>
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-cream-400 rounded-[24px] shadow-2xl z-50 overflow-hidden animate-in fade-in-50 zoom-in-95 duration-150">
+                  <div className="px-5 py-4 border-b border-cream-300 flex items-center justify-between bg-cream-50">
+                    <h4 className="text-sm font-extrabold text-brand-navy font-sans">
+                      Platform Notifications
+                    </h4>
+                    {unreadCount > 0 && (
+                      <span className="text-[11px] font-bold text-amber-700 bg-pastel-amber px-2.5 py-0.5 rounded-full border border-pastel-amberBorder">
+                        {unreadCount} unread
+                      </span>
+                    )}
                   </div>
 
-                  <div className="space-y-2.5 max-h-72 overflow-y-auto">
+                  <div className="max-h-80 overflow-y-auto divide-y divide-cream-200">
                     {notifications.length === 0 ? (
-                      <p className="text-xs text-earth-400 py-4 text-center">
+                      <div className="p-6 text-center text-xs text-brand-muted">
                         No notifications yet.
-                      </p>
+                      </div>
                     ) : (
                       notifications.slice(0, 5).map((n) => (
                         <div
-                          key={n.id}
-                          className={`p-2.5 rounded-xl text-xs border transition-colors ${
-                            n.read
-                              ? 'bg-sand-50/50 border-sand-200/60 text-earth-600'
-                              : 'bg-forest-50/50 border-forest-200/80 text-earth-900 font-medium'
+                          key={n._id || n.id}
+                          className={`p-4 text-xs hover:bg-cream-50 transition-colors ${
+                            !(n.isRead || n.read) ? 'bg-pastel-blue/40' : ''
                           }`}
                         >
-                          <div className="flex items-start justify-between gap-2">
-                            <span className="font-semibold text-earth-900">
-                              {n.title}
-                            </span>
-                            <span className="text-[10px] text-earth-400 shrink-0">
-                              {n.time}
-                            </span>
+                          <div className="font-bold text-brand-navy mb-0.5">
+                            {n.title || 'System Alert'}
                           </div>
-                          <p className="text-[11px] text-earth-600 mt-1 leading-normal">
+                          <div className="text-brand-slate leading-relaxed">
                             {n.message}
-                          </p>
+                          </div>
+                          <div className="text-[10px] text-brand-muted mt-1 font-mono">
+                            {n.createdAt ? new Date(n.createdAt).toLocaleDateString() : 'Just now'}
+                          </div>
                         </div>
                       ))
                     )}
+                  </div>
+
+                  <div className="p-3 border-t border-cream-300 bg-cream-50 text-center">
+                    <Link
+                      to={`/${user?.role || 'user'}/notifications`}
+                      onClick={() => setNotifDropdownOpen(false)}
+                      className="text-xs font-bold text-brand-blue hover:underline"
+                    >
+                      View All Notifications →
+                    </Link>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Profile Avatar */}
-            <div className="flex items-center gap-2 pl-1">
+            {/* Profile Avatar & Name */}
+            <div className="flex items-center gap-2.5 pl-2 sm:pl-3 border-l border-cream-300">
               <UserAvatar
                 name={user?.name}
-                className="w-9 h-9 border border-sand-300"
+                className="w-9 h-9 border border-cream-400 shadow-2xs"
               />
+              <div className="hidden xl:block text-left">
+                <div className="text-xs font-extrabold text-brand-navy truncate max-w-[130px]">
+                  {user?.name || 'Authorized User'}
+                </div>
+                <div className="text-[10px] text-brand-muted uppercase font-bold tracking-wider">
+                  {user?.role}
+                </div>
+              </div>
             </div>
           </div>
         </header>
 
-        {/* Page Content */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        {/* Dashboard Content Container */}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
           {children}
         </main>
       </div>

@@ -6,7 +6,7 @@ export default function UserAvatar({ name, className = '' }) {
   return (
     <span
       aria-label={name ? `${name} avatar` : 'User avatar'}
-      className={`flex items-center justify-center rounded-full bg-forest-100 text-forest-800 font-bold ${className}`}
+      className={`flex items-center justify-center rounded-full bg-pastel-blue text-brand-blue font-extrabold border border-pastel-blueBorder ${className}`}
     >
       {initial}
     </span>

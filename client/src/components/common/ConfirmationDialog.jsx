@@ -14,30 +14,30 @@ export default function ConfirmationDialog({
   loading = false,
 }) {
   const iconConfig = {
-    warning: { icon: AlertTriangle, color: 'text-amber-600 bg-amber-50 border-amber-200' },
-    danger: { icon: AlertTriangle, color: 'text-red-600 bg-red-50 border-red-200' },
-    success: { icon: CheckCircle, color: 'text-forest-600 bg-forest-50 border-forest-200' },
-    info: { icon: Info, color: 'text-blue-600 bg-blue-50 border-blue-200' },
+    warning: { icon: AlertTriangle, color: 'text-amber-800 bg-pastel-amber border-pastel-amberBorder' },
+    danger: { icon: AlertTriangle, color: 'text-red-700 bg-red-50 border-red-200' },
+    success: { icon: CheckCircle, color: 'text-emerald-800 bg-pastel-sage border-pastel-sageBorder' },
+    info: { icon: Info, color: 'text-brand-blue bg-pastel-blue border-pastel-blueBorder' },
   };
 
   const { icon: Icon, color } = iconConfig[type] || iconConfig.warning;
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} maxWidth="max-w-md">
-      <div className="flex flex-col items-center text-center">
-        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border mb-4 ${color}`}>
+      <div className="flex flex-col items-center text-center p-2">
+        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border mb-4 shadow-sm ${color}`}>
           <Icon size={28} />
         </div>
 
-        <h3 className="text-lg font-bold text-earth-900 mb-2">{title}</h3>
-        <p className="text-sm text-earth-600 leading-relaxed mb-6">{message}</p>
+        <h3 className="text-xl font-extrabold text-brand-navy mb-2 font-sans">{title}</h3>
+        <p className="text-sm text-brand-slate leading-relaxed mb-6 max-w-sm">{message}</p>
 
         <div className="flex items-center justify-center gap-3 w-full">
           <button
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="btn-secondary flex-1"
+            className="btn-secondary flex-1 py-2.5 text-sm"
           >
             {cancelText}
           </button>
@@ -45,10 +45,10 @@ export default function ConfirmationDialog({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`flex-1 ${
+            className={`flex-1 py-2.5 text-sm ${
               type === 'danger'
-                ? 'bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 px-4 rounded-xl'
-                : 'btn-primary'
+                ? 'rounded-full bg-red-600 hover:bg-red-700 text-white font-bold transition-all shadow-sm'
+                : 'btn-primary shadow-btn-3d-sm'
             }`}
           >
             {loading ? 'Processing...' : confirmText}

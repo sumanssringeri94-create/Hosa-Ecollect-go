@@ -13,20 +13,20 @@ export default function StatCard({
 }) {
   const colorMap = {
     forest: {
-      iconBg: 'bg-forest-100 text-forest-800',
-      accentBorder: 'hover:border-forest-300',
+      iconBg: 'bg-pastel-blue text-brand-blue border border-pastel-blueBorder',
+      accentBorder: 'hover:border-brand-blue',
     },
     terracotta: {
-      iconBg: 'bg-terracotta-100 text-terracotta-800',
-      accentBorder: 'hover:border-terracotta-300',
+      iconBg: 'bg-pastel-amber text-amber-800 border border-pastel-amberBorder',
+      accentBorder: 'hover:border-amber-400',
     },
     olive: {
-      iconBg: 'bg-olive-100 text-olive-800',
-      accentBorder: 'hover:border-olive-300',
+      iconBg: 'bg-pastel-sage text-emerald-800 border border-pastel-sageBorder',
+      accentBorder: 'hover:border-emerald-400',
     },
     sand: {
-      iconBg: 'bg-sand-200 text-earth-800',
-      accentBorder: 'hover:border-sand-400',
+      iconBg: 'bg-cream-200 text-brand-darkSlate border border-cream-400',
+      accentBorder: 'hover:border-cream-500',
     },
   };
 
@@ -34,27 +34,27 @@ export default function StatCard({
 
   return (
     <div
-      className={`card p-5 relative overflow-hidden transition-all duration-200 ${scheme.accentBorder} ${className}`}
+      className={`card p-6 relative overflow-hidden transition-all duration-300 rounded-[24px] ${scheme.accentBorder} ${className}`}
     >
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${scheme.iconBg}`}>
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${scheme.iconBg}`}>
           {Icon && <Icon size={22} />}
         </div>
 
-        <div className="flex flex-col items-end gap-1">
+        <div className="flex flex-col items-end gap-1.5">
           {trend && (
             <span
-              className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+              className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
                 trendPositive
-                  ? 'bg-forest-50 text-forest-700 border border-forest-200/60'
-                  : 'bg-amber-50 text-amber-700 border border-amber-200/60'
+                  ? 'bg-pastel-sage text-emerald-900 border border-pastel-sageBorder'
+                  : 'bg-pastel-amber text-amber-900 border border-pastel-amberBorder'
               }`}
             >
               {trend}
             </span>
           )}
           {isSample && (
-            <span className="text-[10px] tracking-wider uppercase font-medium text-earth-400">
+            <span className="text-[10px] tracking-wider uppercase font-bold text-brand-muted bg-cream-100 px-2 py-0.5 rounded-full border border-cream-300">
               Sample Data
             </span>
           )}
@@ -62,11 +62,11 @@ export default function StatCard({
       </div>
 
       <div>
-        <div className="text-2xl sm:text-3xl font-bold text-earth-900 tracking-tight">
+        <div className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight font-sans">
           {value}
         </div>
-        <div className="text-sm font-medium text-earth-600 mt-0.5">{label}</div>
-        {subtext && <div className="text-xs text-earth-400 mt-2">{subtext}</div>}
+        <div className="text-xs font-bold uppercase tracking-wider text-brand-slate mt-1">{label}</div>
+        {subtext && <div className="text-xs text-brand-muted mt-2 font-medium">{subtext}</div>}
       </div>
     </div>
   );

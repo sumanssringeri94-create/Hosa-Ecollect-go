@@ -21,7 +21,7 @@ export default function FormSelect({
       {label && (
         <label htmlFor={selectId} className="label flex items-center justify-between">
           <span>
-            {label} {required && <span className="text-terracotta-600 font-bold">*</span>}
+            {label} {required && <span className="text-amber-600 font-bold">*</span>}
           </span>
         </label>
       )}
@@ -35,8 +35,8 @@ export default function FormSelect({
           className={`input appearance-none pr-9 cursor-pointer ${
             error
               ? 'border-red-400 focus:ring-red-400/20 focus:border-red-500'
-              : 'border-sand-300 focus:border-forest-700'
-          } ${disabled ? 'bg-sand-100/70 text-earth-500 cursor-not-allowed' : ''}`}
+              : 'border-cream-400 focus:border-brand-blue'
+          } ${disabled ? 'bg-cream-100 text-brand-muted cursor-not-allowed' : ''}`}
           {...props}
         >
           {placeholder && <option value="">{placeholder}</option>}

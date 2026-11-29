@@ -16,12 +16,12 @@ export default function Pagination({
 
   return (
     <div
-      className={`flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-sand-200 text-xs text-earth-600 ${className}`}
+      className={`flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 border-t border-cream-400 text-xs text-brand-slate ${className}`}
     >
       <div>
-        Showing <span className="font-semibold text-earth-900">{startItem}</span> to{' '}
-        <span className="font-semibold text-earth-900">{endItem}</span> of{' '}
-        <span className="font-semibold text-earth-900">{totalItems}</span> records
+        Showing <span className="font-extrabold text-brand-navy">{startItem}</span> to{' '}
+        <span className="font-extrabold text-brand-navy">{endItem}</span> of{' '}
+        <span className="font-extrabold text-brand-navy">{totalItems}</span> records
       </div>
 
       <div className="flex items-center gap-1.5">
@@ -29,7 +29,7 @@ export default function Pagination({
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="p-1.5 rounded-lg border border-sand-300 bg-white hover:bg-sand-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+          className="p-2 rounded-xl border border-cream-400 bg-white hover:bg-cream-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
           aria-label="Previous page"
         >
           <ChevronLeft size={16} />
@@ -40,10 +40,10 @@ export default function Pagination({
             key={pageNum}
             type="button"
             onClick={() => onPageChange(pageNum)}
-            className={`w-8 h-8 rounded-lg font-medium text-xs transition-colors ${
+            className={`w-8 h-8 rounded-xl font-bold text-xs transition-colors ${
               currentPage === pageNum
-                ? 'bg-forest-900 text-sand-50 font-bold shadow-sm'
-                : 'bg-white border border-sand-300 text-earth-700 hover:bg-sand-100'
+                ? 'bg-brand-blue text-white shadow-sm'
+                : 'bg-white border border-cream-400 text-brand-darkSlate hover:bg-cream-100'
             }`}
           >
             {pageNum}
@@ -54,7 +54,7 @@ export default function Pagination({
           type="button"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="p-1.5 rounded-lg border border-sand-300 bg-white hover:bg-sand-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+          className="p-2 rounded-xl border border-cream-400 bg-white hover:bg-cream-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
           aria-label="Next page"
         >
           <ChevronRight size={16} />

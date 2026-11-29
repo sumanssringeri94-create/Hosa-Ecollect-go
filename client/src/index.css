@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --brand-blue: #084098;
+    --brand-navy: #0D2B52;
+    --brand-amber: #FBA81C;
+    --brand-amber-depth: #D98900;
+    --brand-cream: #FFF9EF;
+    --brand-border: #E7E0D4;
+    --brand-slate: #475467;
+  }
+
   * {
     box-sizing: border-box;
   }
@@ -12,9 +22,9 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #FBFBF9;
-    color: #1C2621;
+    font-family: 'Open Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #FFF9EF;
+    color: #0D2B52;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -25,97 +35,112 @@
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #F4EFE6;
+    background: #FFF9EF;
   }
   ::-webkit-scrollbar-thumb {
-    background: #C4CDB4;
+    background: #E7E0D4;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #A7B393;
+    background: #D98900;
   }
 }
 
 @layer components {
-  /* Natural Buttons */
+  /* Signature Shichida-inspired Tactile Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-forest-900 text-sand-50 hover:bg-forest-800 active:scale-[0.98] font-medium transition-all duration-200 shadow-sm disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-amber-500 text-brand-navy font-bold text-sm md:text-base shadow-btn-3d hover:brightness-105 active:translate-y-[2px] active:shadow-btn-3d-active transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-earth-800 active:scale-[0.98] font-medium transition-all duration-200 border border-sand-300 disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-cream-100 text-brand-blue font-bold text-sm md:text-base border border-cream-400 active:translate-y-[1px] transition-all duration-150 shadow-sm disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white active:scale-[0.98] font-medium transition-all duration-200 shadow-sm disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-600 text-brand-navy font-bold text-sm md:text-base shadow-btn-3d active:translate-y-[2px] transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand-blue text-white hover:bg-brand-navy font-bold text-sm md:text-base active:translate-y-[1px] transition-all duration-150 shadow-sm disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-transparent hover:bg-forest-50 text-forest-900 border border-forest-800/25 active:scale-[0.98] font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-transparent hover:bg-brand-blue/5 text-brand-blue border border-brand-blue font-bold text-sm md:text-base active:translate-y-[1px] transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-transparent hover:bg-sand-200/60 text-earth-700 active:scale-[0.98] font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-transparent hover:bg-cream-200/60 text-brand-slate hover:text-brand-navy font-semibold text-sm transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 active:scale-[0.98] font-medium transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 font-bold text-sm active:translate-y-[1px] transition-all duration-150;
   }
 
-  /* Cards */
+  /* Cards with Large Rounded Corners (24px to 28px) */
   .card {
-    @apply bg-white border border-sand-200/80 rounded-2xl shadow-card transition-all duration-200;
+    @apply bg-white border border-cream-400 rounded-[24px] md:rounded-[28px] shadow-card transition-all duration-200;
   }
 
   .card-hover {
-    @apply hover:shadow-elevated hover:border-sand-300 hover:-translate-y-0.5 transition-all duration-300;
+    @apply hover:shadow-elevated hover:border-amber-300 hover:-translate-y-1 transition-all duration-300;
   }
 
   .card-soft {
-    @apply bg-sand-50/70 border border-sand-200/80 rounded-2xl;
+    @apply bg-cream-100/80 border border-cream-400 rounded-[24px] md:rounded-[28px];
   }
 
   /* Form Elements */
   .input {
-    @apply w-full bg-white border border-sand-300 text-earth-900 placeholder:text-earth-400 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600/20 focus:border-forest-700 transition-all duration-150;
+    @apply w-full bg-cream-100 border border-slate-300 text-brand-navy placeholder:text-brand-muted rounded-[14px] px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all duration-150;
   }
 
   .label {
-    @apply block text-xs font-semibold uppercase tracking-wider text-earth-700 mb-1.5;
+    @apply block text-xs font-bold uppercase tracking-wider text-brand-darkSlate mb-1.5;
   }
 
-  /* Badges */
+  /* Pill Badges */
   .badge {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium tracking-wide;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide;
   }
 
   .badge-forest {
-    @apply bg-forest-100 text-forest-900 border border-forest-200/70;
+    @apply bg-pastel-blue text-brand-blue border border-pastel-blueBorder;
   }
 
   .badge-olive {
-    @apply bg-olive-100 text-olive-900 border border-olive-200/70;
+    @apply bg-pastel-sage text-emerald-800 border border-pastel-sageBorder;
   }
 
   .badge-terracotta {
-    @apply bg-terracotta-100 text-terracotta-800 border border-terracotta-200/70;
+    @apply bg-amber-50 text-amber-900 border border-amber-200;
   }
 
   .badge-amber {
-    @apply bg-amber-50 text-amber-800 border border-amber-200;
+    @apply bg-pastel-amber text-amber-800 border border-pastel-amberBorder;
   }
 
   .badge-blue {
-    @apply bg-blue-50 text-blue-800 border border-blue-200;
+    @apply bg-pastel-blue text-brand-blue border border-pastel-blueBorder;
   }
 
   .badge-sand {
-    @apply bg-sand-200/80 text-earth-800 border border-sand-300;
+    @apply bg-white text-brand-darkSlate border border-cream-400;
   }
 
-  /* Editorial Typography */
-  .editorial-title {
-    font-family: 'Playfair Display', Georgia, serif;
-    letter-spacing: -0.02em;
+  /* Eyebrows, Headings & Motifs */
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full bg-white border border-cream-400 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-blue shadow-sm;
+  }
+
+  .shichida-h1 {
+    @apply text-[38px] sm:text-[46px] md:text-[58px] lg:text-[64px] font-extrabold leading-[1.06] tracking-[-0.04em] text-brand-blue font-sans;
+  }
+
+  .shichida-h2 {
+    @apply text-[28px] sm:text-[34px] md:text-[42px] font-extrabold leading-tight tracking-[-0.03em] text-brand-blue font-sans;
+  }
+
+  .shichida-eyebrow {
+    @apply text-xs md:text-[13px] font-extrabold uppercase tracking-[0.15em] text-amber-600 font-sans;
   }
 }
