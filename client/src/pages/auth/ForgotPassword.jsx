@@ -26,37 +26,38 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-200px)] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-200px)] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-2">
-        <Link to="/" className="inline-flex items-center gap-2 group mb-2">
-          <div className="w-10 h-10 rounded-2xl bg-forest-900 text-sand-50 flex items-center justify-center shadow-soft">
-            <Recycle size={22} className="text-terracotta-400" />
+        <Link to="/" className="inline-flex items-center gap-2.5 group mb-2 justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-brand-blue text-white flex items-center justify-center shadow-sm">
+            <Recycle size={24} className="text-brand-amber" />
           </div>
-          <span className="text-2xl font-bold tracking-tight text-forest-950">
-            eCollect<span className="text-terracotta-600">-Go</span>
+          <span className="text-2xl font-black tracking-tight text-brand-navy">
+            eCollect<span className="text-brand-amber">-Go</span>
           </span>
         </Link>
-        <h2 className="editorial-title text-2xl sm:text-3xl font-bold text-earth-950">
+        <span className="shichida-eyebrow justify-center">Account Assistance</span>
+        <h2 className="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
           Reset Your Password
         </h2>
-        <p className="text-xs text-earth-500">
+        <p className="text-xs text-brand-slate max-w-sm mx-auto">
           Enter your registered email address to receive password recovery instructions.
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="card p-8 bg-white border border-sand-300 shadow-xl space-y-6">
+        <div className="card p-7 sm:p-8 bg-white border border-cream-400 rounded-[28px] shadow-card space-y-6">
           {sent ? (
             <div className="text-center py-6 space-y-4">
-              <div className="w-12 h-12 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center mx-auto">
-                <CheckCircle size={26} />
+              <div className="w-12 h-12 rounded-full bg-pastel-mint text-brand-navy flex items-center justify-center mx-auto">
+                <CheckCircle size={26} className="text-emerald-700" />
               </div>
-              <h3 className="text-lg font-bold text-earth-950">Reset Email Sent</h3>
-              <p className="text-xs text-earth-600 leading-relaxed">
-                We have sent an authentication reset token to <span className="font-semibold text-earth-900">{email}</span>. Click the link in the message to reset your password.
+              <h3 className="text-lg font-bold text-brand-navy">Reset Email Sent</h3>
+              <p className="text-xs text-brand-slate leading-relaxed">
+                We have sent an authentication reset token to <span className="font-semibold text-brand-navy">{email}</span>. Click the link in the message to reset your password.
               </p>
               <div className="pt-2">
-                <Link to="/reset-password" className="btn-primary w-full py-2.5 text-xs justify-center">
+                <Link to="/reset-password" className="btn-primary w-full py-3 text-xs justify-center shadow-btn-3d">
                   Continue to Enter Reset Token <ArrowRight size={14} />
                 </Link>
               </div>
@@ -66,7 +67,7 @@ export default function ForgotPassword() {
               <div>
                 <label className="label">Registered Email</label>
                 <div className="relative">
-                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-earth-400" />
+                  <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-slate" />
                   <input
                     type="email"
                     required
@@ -81,17 +82,17 @@ export default function ForgotPassword() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary w-full py-3 justify-center text-sm font-semibold shadow-md"
+                className="btn-primary w-full py-3.5 justify-center text-sm font-extrabold shadow-btn-3d"
               >
                 {loading ? 'Sending link...' : 'Send Password Reset Link'}
               </button>
             </form>
           )}
 
-          <div className="pt-4 border-t border-sand-200 text-center">
+          <div className="pt-4 border-t border-cream-300 text-center">
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 text-xs text-earth-600 hover:text-earth-950 font-medium"
+              className="inline-flex items-center gap-1.5 text-xs text-brand-slate hover:text-brand-navy font-semibold"
             >
               <ArrowLeft size={13} /> Return to Login
             </Link>

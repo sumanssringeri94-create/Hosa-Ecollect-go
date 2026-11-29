@@ -49,31 +49,32 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-200px)] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-200px)] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-2">
-        <Link to="/" className="inline-flex items-center gap-2 group mb-2">
-          <div className="w-10 h-10 rounded-2xl bg-forest-900 text-sand-50 flex items-center justify-center shadow-soft">
-            <Recycle size={22} className="text-terracotta-400" />
+        <Link to="/" className="inline-flex items-center gap-2.5 group mb-2 justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-brand-blue text-white flex items-center justify-center shadow-sm">
+            <Recycle size={24} className="text-brand-amber" />
           </div>
-          <span className="text-2xl font-bold tracking-tight text-forest-950">
-            eCollect<span className="text-terracotta-600">-Go</span>
+          <span className="text-2xl font-black tracking-tight text-brand-navy">
+            eCollect<span className="text-brand-amber">-Go</span>
           </span>
         </Link>
-        <h2 className="editorial-title text-2xl sm:text-3xl font-bold text-earth-950">
+        <span className="shichida-eyebrow justify-center">Secure Portal Gateway</span>
+        <h2 className="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
           Sign In to Your Portal
         </h2>
-        <p className="text-xs text-earth-500">
+        <p className="text-xs text-brand-slate max-w-sm mx-auto">
           Access your digital custody records, pickup schedules, or facility dashboards.
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="card p-8 bg-white border border-sand-300 shadow-xl space-y-6">
+        <div className="card p-7 sm:p-8 bg-white border border-cream-400 rounded-[28px] shadow-card space-y-6">
           {/* Quick Demo Autofill Tabs */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-earth-600 uppercase tracking-wider flex items-center gap-1">
-                <Sparkles size={12} className="text-terracotta-600" /> Instant Demo Autofill:
+              <span className="text-[11px] font-extrabold text-brand-navy uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles size={13} className="text-brand-amber" /> Instant Demo Autofill:
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -82,24 +83,24 @@ export default function Login() {
                   key={p.role}
                   type="button"
                   onClick={() => handleQuickFill(p)}
-                  className={`text-left p-2 rounded-xl border text-xs transition-all ${
+                  className={`text-left p-2.5 rounded-2xl border text-xs transition-all ${
                     email === p.email
-                      ? 'bg-forest-50 border-forest-300 text-forest-900 font-bold'
-                      : 'bg-sand-50/70 border-sand-200 text-earth-700 hover:bg-sand-100'
+                      ? 'bg-pastel-amber/40 border-brand-amber text-brand-navy font-bold shadow-sm'
+                      : 'bg-cream-100/60 border-cream-400 text-brand-slate hover:bg-cream-200/50'
                   }`}
                 >
-                  <div className="font-semibold text-earth-900 truncate">{p.label}</div>
-                  <div className="text-[10px] text-earth-400 truncate">{p.name}</div>
+                  <div className="font-bold text-brand-navy truncate">{p.label}</div>
+                  <div className="text-[10px] text-brand-slate truncate">{p.name}</div>
                 </button>
               ))}
             </div>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4 pt-2 border-t border-sand-200">
+          <form onSubmit={handleLogin} className="space-y-4 pt-2 border-t border-cream-300">
             <div>
               <label className="label">Email Address</label>
               <div className="relative">
-                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-earth-400" />
+                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-slate" />
                 <input
                   type="email"
                   required
@@ -116,13 +117,13 @@ export default function Login() {
                 <label className="label mb-0">Password</label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs text-forest-800 hover:underline font-medium"
+                  className="text-xs text-brand-blue hover:underline font-semibold"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-earth-400" />
+                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-slate" />
                 <input
                   type="password"
                   required
@@ -137,15 +138,15 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3 justify-center text-sm font-semibold shadow-md mt-2"
+              className="btn-primary w-full py-3.5 justify-center text-sm font-extrabold shadow-btn-3d mt-3"
             >
               {loading ? 'Authenticating...' : 'Sign In'} <ArrowRight size={16} />
             </button>
           </form>
 
-          <div className="pt-4 border-t border-sand-200 text-center text-xs text-earth-600">
+          <div className="pt-4 border-t border-cream-300 text-center text-xs text-brand-slate">
             Don't have an account yet?{' '}
-            <Link to="/register" className="font-bold text-forest-800 hover:underline">
+            <Link to="/register" className="font-bold text-brand-blue hover:underline">
               Create an Account
             </Link>
           </div>

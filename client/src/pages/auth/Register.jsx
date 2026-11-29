@@ -57,26 +57,27 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-200px)] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-200px)] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-xl text-center space-y-2">
-        <Link to="/" className="inline-flex items-center gap-2 group mb-2">
-          <div className="w-10 h-10 rounded-2xl bg-forest-900 text-sand-50 flex items-center justify-center shadow-soft">
-            <Recycle size={22} className="text-terracotta-400" />
+        <Link to="/" className="inline-flex items-center gap-2.5 group mb-2 justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-brand-blue text-white flex items-center justify-center shadow-sm">
+            <Recycle size={24} className="text-brand-amber" />
           </div>
-          <span className="text-2xl font-bold tracking-tight text-forest-950">
-            eCollect<span className="text-terracotta-600">-Go</span>
+          <span className="text-2xl font-black tracking-tight text-brand-navy">
+            eCollect<span className="text-brand-amber">-Go</span>
           </span>
         </Link>
-        <h2 className="editorial-title text-2xl sm:text-3xl font-bold text-earth-950">
+        <span className="shichida-eyebrow justify-center">Join the Movement</span>
+        <h2 className="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
           Create Your Platform Account
         </h2>
-        <p className="text-xs text-earth-500">
+        <p className="text-xs text-brand-slate max-w-md mx-auto">
           Select your ecosystem role to get started with verified circular e-waste management.
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-xl">
-        <div className="card p-8 bg-white border border-sand-300 shadow-xl space-y-6">
+        <div className="card p-7 sm:p-8 bg-white border border-cream-400 rounded-[28px] shadow-card space-y-6">
           {/* Role Selection */}
           <div>
             <label className="label mb-2 block">Select Your Ecosystem Role *</label>
@@ -108,39 +109,39 @@ export default function Register() {
                     key={r.id}
                     type="button"
                     onClick={() => setRole(r.id)}
-                    className={`p-3.5 rounded-2xl border text-left transition-all relative ${
+                    className={`p-4 rounded-2xl border text-left transition-all relative ${
                       isSelected
-                        ? 'border-forest-800 bg-forest-50/70 ring-2 ring-forest-800/20'
-                        : 'border-sand-300 bg-sand-50/40 hover:bg-white hover:border-sand-400'
+                        ? 'border-brand-blue bg-pastel-blue/40 ring-2 ring-brand-blue/30 shadow-sm'
+                        : 'border-cream-400 bg-cream-100/50 hover:bg-cream-200/50 hover:border-cream-400'
                     }`}
                   >
                     {isSelected && (
                       <CheckCircle2
-                        size={15}
-                        className="text-forest-800 absolute top-3 right-3"
+                        size={16}
+                        className="text-brand-blue absolute top-3 right-3"
                       />
                     )}
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2 ${
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 ${
                         isSelected
-                          ? 'bg-forest-900 text-sand-50'
-                          : 'bg-sand-200 text-earth-700'
+                          ? 'bg-brand-blue text-white'
+                          : 'bg-cream-300 text-brand-navy'
                       }`}
                     >
                       <Icon size={18} />
                     </div>
-                    <div className="text-xs font-bold text-earth-900">{r.label}</div>
-                    <div className="text-[10px] text-earth-500 mt-0.5 leading-snug">{r.desc}</div>
+                    <div className="text-xs font-bold text-brand-navy">{r.label}</div>
+                    <div className="text-[10px] text-brand-slate mt-0.5 leading-snug">{r.desc}</div>
                   </button>
                 );
               })}
             </div>
-            <p className="text-[11px] text-earth-400 mt-2 italic">
+            <p className="text-[11px] text-brand-slate mt-2 italic">
               * Note: Administrator accounts are strictly provisioned by platform governance and cannot be self-registered.
             </p>
           </div>
 
-          <form onSubmit={handleRegister} className="space-y-4 pt-2 border-t border-sand-200">
+          <form onSubmit={handleRegister} className="space-y-4 pt-2 border-t border-cream-300">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="label">Full Name / Primary Contact *</label>
@@ -173,7 +174,7 @@ export default function Register() {
                 <input
                   type="password"
                   required
-                  placeholder="At least 6 characters"
+                  placeholder="At least 8 characters"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   className="input"
@@ -256,15 +257,15 @@ export default function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary w-full py-3 justify-center text-sm font-semibold shadow-md mt-4"
+              className="btn-primary w-full py-3.5 justify-center text-sm font-extrabold shadow-btn-3d mt-4"
             >
               {loading ? 'Creating Account...' : `Register as ${role.toUpperCase()}`} <ArrowRight size={16} />
             </button>
           </form>
 
-          <div className="pt-4 border-t border-sand-200 text-center text-xs text-earth-600">
+          <div className="pt-4 border-t border-cream-300 text-center text-xs text-brand-slate">
             Already have an account?{' '}
-            <Link to="/login" className="font-bold text-forest-800 hover:underline">
+            <Link to="/login" className="font-bold text-brand-blue hover:underline">
               Sign In Instead
             </Link>
           </div>

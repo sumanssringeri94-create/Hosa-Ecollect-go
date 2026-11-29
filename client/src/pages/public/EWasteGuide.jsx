@@ -2,22 +2,16 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { INITIAL_CATEGORIES } from '../../data/mockData';
 import {
-  BookOpen,
-  Search,
   CheckCircle,
   XCircle,
-  AlertTriangle,
+  Search,
   ArrowRight,
   ShieldAlert,
-  Smartphone,
-  HardDrive,
-  Battery,
   Sparkles,
 } from 'lucide-react';
 
 export default function EWasteGuide() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeTab, setActiveTab] = useState('accepted');
 
   const filteredCategories = INITIAL_CATEGORIES.filter((c) =>
     c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -46,16 +40,19 @@ export default function EWasteGuide() {
   ];
 
   return (
-    <div className="space-y-16 py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="space-y-16 py-12 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="badge badge-forest text-xs font-semibold">
-          Comprehensive Recycling Reference
-        </span>
-        <h1 className="editorial-title text-4xl sm:text-6xl font-bold text-earth-950">
+        <div className="inline-flex items-center gap-2 rounded-full bg-white border border-cream-400 px-4 py-1.5 shadow-sm">
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+          <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-blue font-sans">
+            Comprehensive Recycling Reference
+          </span>
+        </div>
+        <h1 className="shichida-h1">
           The eCollect-Go E-Waste Guide
         </h1>
-        <p className="text-earth-600 text-base sm:text-lg leading-relaxed">
+        <p className="text-brand-slate text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
           Learn what electronic items qualify for doorstep pickup, how to securely wipe your data, and how to safely prepare batteries.
         </p>
       </div>
@@ -63,38 +60,42 @@ export default function EWasteGuide() {
       {/* Accepted vs Restricted Dual Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Accepted */}
-        <div className="card p-7 bg-white border border-forest-200 space-y-4">
-          <div className="flex items-center gap-2.5 text-forest-800">
-            <CheckCircle size={22} className="text-forest-700" />
-            <h3 className="text-lg font-bold text-earth-950">Accepted for Doorstep Pickup</h3>
+        <div className="card p-8 bg-white border border-pastel-sageBorder rounded-[28px] shadow-card space-y-4">
+          <div className="flex items-center gap-3 text-emerald-900">
+            <div className="w-10 h-10 rounded-2xl bg-pastel-sage text-emerald-900 flex items-center justify-center border border-pastel-sageBorder">
+              <CheckCircle size={22} />
+            </div>
+            <h3 className="text-xl font-extrabold text-brand-navy font-sans">Accepted for Doorstep Pickup</h3>
           </div>
-          <p className="text-xs text-earth-500">
-            All items below are accepted for free domestic collection and certified processing.
+          <p className="text-xs text-brand-slate">
+            All items below qualify for domestic doorstep collection and certified closed-loop recycling.
           </p>
-          <ul className="space-y-2.5 text-xs text-earth-700 pt-2 border-t border-sand-200">
+          <ul className="space-y-2.5 text-xs text-brand-slate pt-3 border-t border-cream-300">
             {ACCEPTED_ITEMS.map((item, i) => (
-              <li key={i} className="flex items-start gap-2">
-                <span className="text-forest-700 font-bold">✓</span>
-                <span>{item}</span>
+              <li key={i} className="flex items-start gap-2.5">
+                <span className="text-emerald-700 font-extrabold">✓</span>
+                <span className="font-medium">{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Restricted */}
-        <div className="card p-7 bg-white border border-red-200 space-y-4">
-          <div className="flex items-center gap-2.5 text-red-700">
-            <XCircle size={22} className="text-red-600" />
-            <h3 className="text-lg font-bold text-earth-950">Excluded & Special Handled Items</h3>
+        <div className="card p-8 bg-white border border-red-200 rounded-[28px] shadow-card space-y-4">
+          <div className="flex items-center gap-3 text-red-700">
+            <div className="w-10 h-10 rounded-2xl bg-red-50 text-red-700 flex items-center justify-center border border-red-200">
+              <XCircle size={22} />
+            </div>
+            <h3 className="text-xl font-extrabold text-brand-navy font-sans">Excluded & Special Handling Items</h3>
           </div>
-          <p className="text-xs text-earth-500">
-            Items requiring hazardous materials certification or municipal large-appliance disposal.
+          <p className="text-xs text-brand-slate">
+            Items requiring hazardous materials protocol or municipal large-appliance disposal.
           </p>
-          <ul className="space-y-2.5 text-xs text-earth-700 pt-2 border-t border-sand-200">
+          <ul className="space-y-2.5 text-xs text-brand-slate pt-3 border-t border-cream-300">
             {RESTRICTED_ITEMS.map((item, i) => (
-              <li key={i} className="flex items-start gap-2">
+              <li key={i} className="flex items-start gap-2.5">
                 <span className="text-red-600 font-bold">✕</span>
-                <span>{item}</span>
+                <span className="font-medium">{item}</span>
               </li>
             ))}
           </ul>
@@ -102,42 +103,42 @@ export default function EWasteGuide() {
       </div>
 
       {/* 3 Step Device Prep Guide */}
-      <div className="card p-8 sm:p-10 bg-sand-100/70 border border-sand-300 rounded-3xl space-y-6">
+      <div className="card p-8 sm:p-10 bg-white border border-cream-400 rounded-[32px] shadow-card space-y-6">
         <div>
-          <span className="badge badge-olive text-xs font-semibold mb-2">Step-by-Step Instructions</span>
-          <h2 className="editorial-title text-2xl sm:text-3xl font-bold text-earth-950">
+          <span className="shichida-eyebrow block mb-1">Step-by-Step Instructions</span>
+          <h2 className="shichida-h2">
             How to Prepare Your Devices Before Collection
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-5 bg-white rounded-2xl border border-sand-200 space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center font-bold font-serif text-lg">
+          <div className="p-6 bg-pastel-blue rounded-[24px] border border-pastel-blueBorder space-y-2.5">
+            <div className="w-10 h-10 rounded-2xl bg-white text-brand-blue flex items-center justify-center font-extrabold font-sans text-lg shadow-xs">
               1
             </div>
-            <h4 className="text-sm font-bold text-earth-900">Backup & Wipe Data</h4>
-            <p className="text-xs text-earth-600 leading-relaxed">
-              Back up your files to an external drive or cloud. Log out of iCloud/Google accounts and perform a factory reset.
+            <h4 className="text-base font-extrabold text-brand-navy font-sans">Backup & Wipe Data</h4>
+            <p className="text-xs text-brand-slate leading-relaxed">
+              Back up your personal files to the cloud. Log out of iCloud/Google accounts and perform a factory reset.
             </p>
           </div>
 
-          <div className="p-5 bg-white rounded-2xl border border-sand-200 space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-terracotta-50 text-terracotta-700 flex items-center justify-center font-bold font-serif text-lg">
+          <div className="p-6 bg-pastel-amber rounded-[24px] border border-pastel-amberBorder space-y-2.5">
+            <div className="w-10 h-10 rounded-2xl bg-white text-amber-900 flex items-center justify-center font-extrabold font-sans text-lg shadow-xs">
               2
             </div>
-            <h4 className="text-sm font-bold text-earth-900">Tape Battery Terminals</h4>
-            <p className="text-xs text-earth-600 leading-relaxed">
-              For loose lithium or power cells, place a strip of electrical tape across the copper terminals to prevent short-circuits.
+            <h4 className="text-base font-extrabold text-brand-navy font-sans">Tape Battery Terminals</h4>
+            <p className="text-xs text-brand-slate leading-relaxed">
+              For loose lithium or power cells, place electrical tape across the copper terminals to prevent short-circuits.
             </p>
           </div>
 
-          <div className="p-5 bg-white rounded-2xl border border-sand-200 space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-olive-50 text-olive-800 flex items-center justify-center font-bold font-serif text-lg">
+          <div className="p-6 bg-pastel-sage rounded-[24px] border border-pastel-sageBorder space-y-2.5">
+            <div className="w-10 h-10 rounded-2xl bg-white text-emerald-900 flex items-center justify-center font-extrabold font-sans text-lg shadow-xs">
               3
             </div>
-            <h4 className="text-sm font-bold text-earth-900">Bundle Accessories</h4>
-            <p className="text-xs text-earth-600 leading-relaxed">
-              Keep power adapters, remotes, and cables in a small cardboard box or reusable cloth bag ready for the courier.
+            <h4 className="text-base font-extrabold text-brand-navy font-sans">Bundle Accessories</h4>
+            <p className="text-xs text-brand-slate leading-relaxed">
+              Keep power adapters, cables, and remotes in a small box or bag ready for the courier handoff.
             </p>
           </div>
         </div>
@@ -147,55 +148,58 @@ export default function EWasteGuide() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h3 className="editorial-title text-2xl sm:text-3xl font-bold text-earth-950">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-blue font-sans tracking-tight">
               Detailed Stream Directory
             </h3>
-            <p className="text-xs text-earth-500 mt-1">
+            <p className="text-xs text-brand-slate mt-1">
               Explore recoverable material grades and handling requirements.
             </p>
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-earth-400" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-muted" />
             <input
               type="text"
               placeholder="Search category or material..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white border border-sand-300 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-forest-600/20 focus:border-forest-700"
+              className="input pl-9"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCategories.map((cat) => (
-            <div key={cat.id} className="card p-6 bg-white border border-sand-300 flex flex-col justify-between">
+            <div
+              key={cat.id}
+              className="card p-7 bg-white border border-cream-400 rounded-[28px] shadow-card flex flex-col justify-between card-hover"
+            >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="badge badge-sand text-[10px]">{cat.hazardRating} Hazard</span>
-                  <span className="text-[11px] text-earth-400 font-medium">{cat.averageWeight}</span>
+                  <span className="badge badge-sand text-[10px] font-extrabold">{cat.hazardRating} Hazard</span>
+                  <span className="text-[11px] text-brand-muted font-bold">{cat.averageWeight}</span>
                 </div>
 
-                <h4 className="text-base font-bold text-earth-950">{cat.name}</h4>
-                <p className="text-xs text-earth-600 leading-relaxed">{cat.description}</p>
+                <h4 className="text-lg font-extrabold text-brand-navy font-sans">{cat.name}</h4>
+                <p className="text-xs text-brand-slate leading-relaxed">{cat.description}</p>
 
                 <div className="pt-2">
-                  <span className="text-[11px] font-bold text-earth-700 uppercase tracking-wider block mb-1">
-                    Recoverable:
+                  <span className="text-[11px] font-extrabold text-brand-darkSlate uppercase tracking-wider block mb-1.5">
+                    Recoverable Fractions:
                   </span>
                   <div className="flex flex-wrap gap-1">
                     {cat.recoverableMaterials.map((m) => (
-                      <span key={m} className="px-2 py-0.5 rounded bg-sand-100 text-earth-800 text-[10px] font-medium border border-sand-200">
-                        {m}
+                      <span key={m} className="px-2.5 py-0.5 rounded-lg bg-cream-100 text-brand-navy text-[10px] font-bold border border-cream-300">
+                        ✓ {m}
                       </span>
                     ))}
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-sand-100 flex items-center justify-between">
-                <span className="text-xs text-earth-500 italic truncate max-w-[180px]">{cat.disposalTip}</span>
-                <Link to="/user/schedule" className="text-xs font-bold text-forest-800 hover:underline shrink-0">
+              <div className="pt-4 mt-4 border-t border-cream-300 flex items-center justify-between">
+                <span className="text-xs text-brand-muted italic truncate max-w-[180px]">{cat.disposalTip}</span>
+                <Link to="/schedule" className="text-xs font-extrabold text-brand-blue hover:text-amber-600 transition-colors shrink-0">
                   Schedule →
                 </Link>
               </div>
