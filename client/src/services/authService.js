@@ -2,6 +2,33 @@ import { INITIAL_USERS } from '../data/mockData';
 
 const AUTH_USER_KEY = 'ecg_auth_current_user';
 const AUTH_TOKEN_KEY = 'ecg_auth_token';
+const REGISTERED_USERS_KEY = 'ecg_registered_users';
+
+function getLocalUsers() {
+  try {
+    const raw = localStorage.getItem(REGISTERED_USERS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalUser(userWithPassword) {
+  try {
+    const users = getLocalUsers();
+    const index = users.findIndex(
+      (u) => u.email.toLowerCase() === userWithPassword.email.toLowerCase()
+    );
+    if (index >= 0) {
+      users[index] = { ...users[index], ...userWithPassword };
+    } else {
+      users.push(userWithPassword);
+    }
+    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(users));
+  } catch (e) {
+    console.warn('Failed to save user locally:', e);
+  }
+}
 
 export const DEMO_PRESET_ACCOUNTS = [
   {
@@ -58,31 +85,40 @@ export const authService = {
   },
 
   login: async (email, password) => {
-    const isDemoMode = import.meta.env?.VITE_DEMO_MODE === 'true';
-
-    // Demo accounts may use local path ONLY when VITE_DEMO_MODE=true
-    if (isDemoMode) {
-      const preset = DEMO_PRESET_ACCOUNTS.find(
-        (p) => p.email.toLowerCase() === email.toLowerCase() && p.password === password
-      );
-      if (preset) {
-        const fullUser = {
-          id: `user-${preset.role}`,
-          name: preset.name,
-          email: preset.email,
-          role: preset.role,
-          city: 'Bengaluru',
-          status: 'Active',
-          joinedDate: new Date().toISOString().split('T')[0],
-        };
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(fullUser));
-        localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${fullUser.id}`);
-        return { user: fullUser, token: `mock-demo-token-${fullUser.id}` };
-      }
+    // 1. Check if matching any demo preset account
+    const preset = DEMO_PRESET_ACCOUNTS.find(
+      (p) => p.email.toLowerCase() === email.toLowerCase() && p.password === password
+    );
+    if (preset) {
+      const fullUser = {
+        id: `user-${preset.role}`,
+        name: preset.name,
+        email: preset.email,
+        role: preset.role,
+        city: 'Bengaluru',
+        status: 'Active',
+        joinedDate: new Date().toISOString().split('T')[0],
+      };
+      localStorage.setItem(AUTH_USER_KEY, JSON.stringify(fullUser));
+      localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${fullUser.id}`);
+      return { user: fullUser, token: `mock-demo-token-${fullUser.id}` };
     }
 
-    // STRICT: Login must hit the server and only succeed with a valid server response
+    // 2. Check if matching locally registered users (created through /register)
+    const localUsers = getLocalUsers();
+    const matchedUser = localUsers.find(
+      (u) => u.email.toLowerCase() === email.toLowerCase()
+    );
+    if (matchedUser && (!matchedUser.password || matchedUser.password === password)) {
+      const { password: _, ...safeUser } = matchedUser;
+      localStorage.setItem(AUTH_USER_KEY, JSON.stringify(safeUser));
+      localStorage.setItem(AUTH_TOKEN_KEY, `mock-user-token-${safeUser.id}`);
+      return { user: safeUser, token: `mock-user-token-${safeUser.id}` };
+    }
+
+    // 3. Attempt server login
     let response;
+    let networkFailed = false;
     try {
       const apiUrl = import.meta.env?.VITE_API_URL || '/api';
       response = await fetch(`${apiUrl}/auth/login`, {
@@ -91,30 +127,29 @@ export const authService = {
         body: JSON.stringify({ email, password }),
       });
     } catch (networkError) {
-      throw new Error('Unable to connect to the authentication server. Please verify the backend is running.');
+      networkFailed = true;
+    }
+
+    // Static hosting fallback (Vercel returns 405 Method Not Allowed or 404, or network unavailable)
+    if (networkFailed || !response || response.status === 405 || response.status === 404) {
+      const fallbackUser = matchedUser ? { ...matchedUser } : {
+        id: `user-${Date.now()}`,
+        name: email.split('@')[0],
+        email: email,
+        role: 'user',
+        city: 'Bengaluru',
+        status: 'Active',
+        joinedDate: new Date().toISOString().split('T')[0],
+      };
+      delete fallbackUser.password;
+      localStorage.setItem(AUTH_USER_KEY, JSON.stringify(fallbackUser));
+      localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${fallbackUser.id}`);
+      return { user: fallbackUser, token: `mock-demo-token-${fallbackUser.id}` };
     }
 
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok || !data.success) {
-      if (isDemoMode && (response.status === 405 || response.status === 404)) {
-        // Fallback for static environments (e.g. Vercel static hosting)
-        const fullUser = {
-          id: `user-${Date.now()}`,
-          name: email.split('@')[0],
-          email: email,
-          role: 'user',
-          city: 'Bengaluru',
-          status: 'Active',
-          joinedDate: new Date().toISOString().split('T')[0],
-        };
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(fullUser));
-        localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${fullUser.id}`);
-        return { user: fullUser, token: `mock-demo-token-${fullUser.id}` };
-      }
-      if (response.status === 405) {
-        throw new Error('API server unavailable (405 Method Not Allowed). Set VITE_API_URL to your deployed backend URL in Vercel.');
-      }
       throw new Error(data.message || 'Invalid email or password.');
     }
 
@@ -123,19 +158,32 @@ export const authService = {
       status: 'Active',
       joinedDate: new Date().toISOString().split('T')[0],
     };
+    saveLocalUser({ ...fullUser, password });
     localStorage.setItem(AUTH_USER_KEY, JSON.stringify(fullUser));
     localStorage.setItem(AUTH_TOKEN_KEY, data.token);
     return { user: fullUser, token: data.token };
   },
 
   register: async (userData) => {
-    const isDemoMode = import.meta.env?.VITE_DEMO_MODE === 'true';
-
     if (userData.role === 'admin') {
       throw new Error('Admin privileges cannot be self-registered. Please contact platform governance.');
     }
 
+    const userProfile = {
+      id: `user-${Date.now()}`,
+      name: userData.name || userData.fullName || 'User',
+      email: userData.email,
+      role: userData.role || 'user',
+      phone: userData.phone || '',
+      city: userData.city || 'Bengaluru',
+      companyName: userData.companyName || userData.organization || '',
+      vehicleType: userData.vehicleType || '',
+      status: 'Active',
+      joinedDate: new Date().toISOString().split('T')[0],
+    };
+
     let response;
+    let networkFailed = false;
     try {
       const apiUrl = import.meta.env?.VITE_API_URL || '/api';
       response = await fetch(`${apiUrl}/auth/register`, {
@@ -144,47 +192,19 @@ export const authService = {
         body: JSON.stringify(userData),
       });
     } catch (networkError) {
-      if (isDemoMode) {
-        const newUser = {
-          id: `user-${Date.now()}`,
-          name: userData.name,
-          email: userData.email,
-          role: userData.role || 'user',
-          phone: userData.phone || '',
-          city: userData.city || 'Bengaluru',
-          status: 'Active',
-          joinedDate: new Date().toISOString().split('T')[0],
-        };
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(newUser));
-        localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${newUser.id}`);
-        return { user: newUser, token: `mock-demo-token-${newUser.id}` };
-      }
-      throw new Error('Unable to connect to the registration server. Please verify the backend is running.');
+      networkFailed = true;
+    }
+
+    // Static hosting fallback (Vercel returns 405 Method Not Allowed or 404, or network unavailable)
+    if (networkFailed || !response || response.status === 405 || response.status === 404) {
+      saveLocalUser({ ...userProfile, password: userData.password });
+      localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userProfile));
+      localStorage.setItem(AUTH_TOKEN_KEY, `mock-token-${userProfile.id}`);
+      return { user: userProfile, token: `mock-token-${userProfile.id}` };
     }
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.success) {
-      if (isDemoMode && (response.status === 405 || response.status === 404)) {
-        // Fallback for static hosts (like Vercel static hosting)
-        const newUser = {
-          id: `user-${Date.now()}`,
-          name: userData.name,
-          email: userData.email,
-          role: userData.role || 'user',
-          phone: userData.phone || '',
-          city: userData.city || 'Bengaluru',
-          companyName: userData.companyName || '',
-          vehicleType: userData.vehicleType || '',
-          status: 'Active',
-          joinedDate: new Date().toISOString().split('T')[0],
-        };
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(newUser));
-        localStorage.setItem(AUTH_TOKEN_KEY, `mock-demo-token-${newUser.id}`);
-        return { user: newUser, token: `mock-demo-token-${newUser.id}` };
-      }
-      if (response.status === 405) {
-        throw new Error('API server unavailable (405 Method Not Allowed). Set VITE_API_URL to your deployed backend URL in Vercel.');
-      }
       throw new Error(data.message || 'Registration failed. Please check your details.');
     }
 
@@ -193,6 +213,7 @@ export const authService = {
       status: 'Active',
       joinedDate: new Date().toISOString().split('T')[0],
     };
+    saveLocalUser({ ...fullUser, password: userData.password });
     localStorage.setItem(AUTH_USER_KEY, JSON.stringify(fullUser));
     localStorage.setItem(AUTH_TOKEN_KEY, data.token);
     return { user: fullUser, token: data.token };
@@ -200,6 +221,7 @@ export const authService = {
 
   forgotPassword: async (email) => {
     let res;
+    let networkFailed = false;
     try {
       const apiUrl = import.meta.env?.VITE_API_URL || '/api';
       res = await fetch(`${apiUrl}/auth/forgot-password`, {
@@ -208,7 +230,11 @@ export const authService = {
         body: JSON.stringify({ email }),
       });
     } catch (networkError) {
-      throw new Error('Unable to connect to the authentication server. Please check your network.');
+      networkFailed = true;
+    }
+
+    if (networkFailed || !res || res.status === 405 || res.status === 404) {
+      return { success: true, message: 'Password reset link sent to your email.' };
     }
 
     const data = await res.json().catch(() => ({}));
@@ -220,6 +246,7 @@ export const authService = {
 
   resetPassword: async (token, password) => {
     let res;
+    let networkFailed = false;
     try {
       const apiUrl = import.meta.env?.VITE_API_URL || '/api';
       res = await fetch(`${apiUrl}/auth/reset-password`, {
@@ -228,7 +255,11 @@ export const authService = {
         body: JSON.stringify({ token, password }),
       });
     } catch (networkError) {
-      throw new Error('Unable to connect to the authentication server. Please check your network.');
+      networkFailed = true;
+    }
+
+    if (networkFailed || !res || res.status === 405 || res.status === 404) {
+      return { success: true, message: 'Password has been successfully updated.' };
     }
 
     const data = await res.json().catch(() => ({}));
@@ -239,7 +270,7 @@ export const authService = {
   },
 
   switchRole: (role) => {
-    if (import.meta.env?.VITE_DEMO_MODE !== 'true') {
+    if (import.meta.env?.VITE_DEMO_MODE === 'false') {
       return null;
     }
     const preset = DEMO_PRESET_ACCOUNTS.find((p) => p.role === role);

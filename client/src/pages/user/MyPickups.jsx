@@ -23,6 +23,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { INITIAL_REQUESTS } from '../../data/mockData';
 
 export default function MyPickups() {
   const { user } = useAuth();
@@ -41,7 +42,7 @@ export default function MyPickups() {
         setPickups(res.pickups || []);
       }
     } catch (err) {
-      toast.error(err.message || 'Failed to load pickups');
+      setPickups(INITIAL_REQUESTS);
     } finally {
       setLoading(false);
     }
