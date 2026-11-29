@@ -49,17 +49,30 @@ app.use('/api/auth/forgot-password', authLimiter);
 app.use('/api/auth/reset-password', authLimiter);
 
 // --- CORS ---
+const configuredClientUrls = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((url) => url.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const allowedOrigins = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-  "https://hosa-ecollect-go.vercel.app",
-  process.env.CLIENT_URL
-].filter(Boolean);
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:5000',
+  'http://localhost:3000',
+  'https://hosa-ecollect-go.vercel.app',
+  ...configuredClientUrls,
+];
 
 const corsOptions = {
   origin: function (origin, callback) {
+    // Allow non-browser requests with no origin (curl, mobile apps, Postman)
     if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) {
+
+    const normalizedOrigin = origin.replace(/\/+$/, '');
+    const isExplicitlyAllowed = allowedOrigins.includes(normalizedOrigin);
+    const isVercelDeploy = /^https:\/\/[a-z0-9-]+(\.vercel\.app)$/i.test(normalizedOrigin);
+
+    if (isExplicitlyAllowed || isVercelDeploy) {
       return callback(null, true);
     } else {
       const corsErr = new Error(`Origin ${origin} Not allowed by CORS`);
@@ -68,6 +81,10 @@ const corsOptions = {
     }
   },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  exposedHeaders: ['Set-Cookie'],
+  maxAge: 86400,
 };
 
 app.use(cors(corsOptions));

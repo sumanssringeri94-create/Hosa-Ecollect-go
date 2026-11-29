@@ -1,4 +1,5 @@
 import { INITIAL_USERS } from '../data/mockData';
+import { getApiBaseUrl } from '../api';
 
 const AUTH_USER_KEY = 'ecg_auth_current_user';
 const AUTH_TOKEN_KEY = 'ecg_auth_token';
@@ -120,7 +121,7 @@ export const authService = {
     let response;
     let networkFailed = false;
     try {
-      const apiUrl = import.meta.env?.VITE_API_URL || '/api';
+      const apiUrl = getApiBaseUrl();
       response = await fetch(`${apiUrl}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -185,7 +186,7 @@ export const authService = {
     let response;
     let networkFailed = false;
     try {
-      const apiUrl = import.meta.env?.VITE_API_URL || '/api';
+      const apiUrl = getApiBaseUrl();
       response = await fetch(`${apiUrl}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -223,7 +224,7 @@ export const authService = {
     let res;
     let networkFailed = false;
     try {
-      const apiUrl = import.meta.env?.VITE_API_URL || '/api';
+      const apiUrl = getApiBaseUrl();
       res = await fetch(`${apiUrl}/auth/forgot-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -248,7 +249,7 @@ export const authService = {
     let res;
     let networkFailed = false;
     try {
-      const apiUrl = import.meta.env?.VITE_API_URL || '/api';
+      const apiUrl = getApiBaseUrl();
       res = await fetch(`${apiUrl}/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

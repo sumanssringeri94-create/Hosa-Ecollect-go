@@ -1,8 +1,35 @@
 import axios from 'axios';
 
+/**
+ * Normalizes the API base URL:
+ * - Strips any trailing slashes
+ * - Automatically ensures '/api' suffix is present
+ * - Falls back to 'http://localhost:5000/api' strictly in development
+ * - In production without VITE_API_URL, falls back to '/api'
+ */
+export const getApiBaseUrl = () => {
+  const envUrl = import.meta.env.VITE_API_URL;
+
+  if (envUrl && typeof envUrl === 'string' && envUrl.trim()) {
+    let clean = envUrl.trim().replace(/\/+$/, '');
+    if (!clean.endsWith('/api')) {
+      clean = `${clean}/api`;
+    }
+    return clean;
+  }
+
+  // Fall back to local development server ONLY in development
+  if (import.meta.env.DEV || import.meta.env.MODE === 'development') {
+    return 'http://localhost:5000/api';
+  }
+
+  // In production when VITE_API_URL is unset, default to relative '/api'
+  return '/api';
+};
+
 // Create base Axios instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: getApiBaseUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
