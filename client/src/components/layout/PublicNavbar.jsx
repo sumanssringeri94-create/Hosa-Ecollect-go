@@ -105,21 +105,21 @@ export default function PublicNavbar() {
                 <>
                   <Link
                     to="/login"
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-darkSlate hover:text-brand-blue px-3 py-2 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-darkSlate hover:text-brand-blue px-3 py-2 transition-colors whitespace-nowrap shrink-0"
                   >
-                    <LogIn size={15} className="text-amber-600" />
+                    <LogIn size={15} className="text-amber-600 shrink-0" />
                     <span>Sign In</span>
                   </Link>
                   <Link
                     to="/register"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pastel-blue hover:bg-blue-100 text-brand-blue border border-pastel-blueBorder text-xs font-extrabold transition-all shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pastel-blue hover:bg-blue-100 text-brand-blue border border-pastel-blueBorder text-xs font-extrabold transition-all shadow-2xs whitespace-nowrap shrink-0"
                   >
-                    <UserPlus size={14} />
+                    <UserPlus size={14} className="shrink-0" />
                     <span>Sign Up</span>
                   </Link>
                   <Link
                     to="/schedule"
-                    className="btn-primary text-sm py-2.5 px-5 shadow-btn-3d-sm"
+                    className="btn-primary text-sm py-2.5 px-5 shadow-btn-3d-sm whitespace-nowrap shrink-0"
                   >
                     Schedule Pickup <ArrowRight size={15} />
                   </Link>
